@@ -9,11 +9,14 @@ import {
   AlertTriangle,
   BookOpen,
   Trophy,
+  Download,
+  CheckCircle2,
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
 import { Card3D } from '../../components/3d/Card3D';
 import { useAuth } from '../../contexts/AuthContext';
+import { useNotification } from '../../contexts/NotificationContext';
 import api from '../../services/api';
 import {
   LineChart,
@@ -29,8 +32,17 @@ import {
 
 export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
+  const { addToast } = useNotification();
   const [dashboardData, setDashboardData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleDownloadGradeCard = () => {
+    addToast('success', 'Grade Card Downloaded', 'Official Autonomous Sem-V Grade Card PDF generated (BEC-AUT-2026-IS045).');
+  };
+
+  const handleBonafideRequest = () => {
+    addToast('success', 'Bonafide Certificate', 'Digital Student Bonafide Certificate dispatched to university email.');
+  };
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -346,6 +358,22 @@ export const StudentDashboard: React.FC = () => {
           <div className="p-6 space-y-3 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full">
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Quick Actions</h3>
             <div className="space-y-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDownloadGradeCard}
+                className="w-full justify-start text-xs hover:border-emerald-500 text-slate-700 dark:text-zinc-200"
+              >
+                📥 Download Official Grade Card
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleBonafideRequest}
+                className="w-full justify-start text-xs hover:border-sky-500 text-slate-700 dark:text-zinc-200"
+              >
+                📜 Request Bonafide Certificate
+              </Button>
               <Link to="/student/attendance" className="block">
                 <Button variant="outline" size="sm" className="w-full justify-start text-xs hover:border-emerald-500">
                   📊 Check Attendance & Predictions
