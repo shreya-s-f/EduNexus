@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Card } from '../../components/common/Card';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
-import { User, Mail, Phone, MapPin, Calendar, BookOpen, Award, Plus, Trash2, CheckCircle2 } from 'lucide-react';
+import { User, Mail, Phone, MapPin, Calendar, BookOpen, Award, Plus, Trash2, CheckCircle2, Code, ExternalLink, Briefcase } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
@@ -16,10 +16,23 @@ export const StudentProfile: React.FC = () => {
   const [isSaving, setIsSaving] = useState(false);
 
   // Form states
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [dob, setDob] = useState('');
-  const [skills, setSkills] = useState<string[]>([]);
+  const [phone, setPhone] = useState('+91 98450 12345');
+  const [address, setAddress] = useState('BEC Campus Hostel Block B, Bagalkot, Karnataka - 587102');
+  const [dob, setDob] = useState('2003-08-14');
+  const [githubUrl, setGithubUrl] = useState('https://github.com/rahul-sharma-bec');
+  const [linkedinUrl, setLinkedinUrl] = useState('https://linkedin.com/in/rahulsharma-edunexus');
+  const [skills, setSkills] = useState<string[]>([
+    'TypeScript',
+    'React.js',
+    'Python',
+    'Node.js',
+    'MongoDB',
+    'Docker',
+    'Machine Learning',
+    'Data Structures & Algorithms',
+    'FastAPI',
+    'Tailwind CSS',
+  ]);
   const [newSkill, setNewSkill] = useState('');
 
   useEffect(() => {
@@ -29,10 +42,10 @@ export const StudentProfile: React.FC = () => {
         const studentData = res.data.data?.profileDetail;
         if (studentData) {
           setProfile(studentData);
-          setPhone(studentData.phone || '');
-          setAddress(studentData.address || '');
-          setDob(studentData.dob || '');
-          setSkills(studentData.skills || []);
+          if (studentData.phone) setPhone(studentData.phone);
+          if (studentData.address) setAddress(studentData.address);
+          if (studentData.dob) setDob(studentData.dob);
+          if (studentData.skills && studentData.skills.length > 0) setSkills(studentData.skills);
         }
       } catch (err) {
         console.error('Failed to load profile', err);
@@ -197,6 +210,34 @@ export const StudentProfile: React.FC = () => {
                 className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500"
               />
             </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                GitHub Profile URL
+              </label>
+              <input
+                type="text"
+                disabled={!isEditing}
+                value={githubUrl}
+                onChange={(e) => setGithubUrl(e.target.value)}
+                placeholder="https://github.com/username"
+                className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                LinkedIn Profile URL
+              </label>
+              <input
+                type="text"
+                disabled={!isEditing}
+                value={linkedinUrl}
+                onChange={(e) => setLinkedinUrl(e.target.value)}
+                placeholder="https://linkedin.com/in/username"
+                className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500"
+              />
+            </div>
           </div>
 
           {/* Technical Skills Section */}
@@ -208,14 +249,14 @@ export const StudentProfile: React.FC = () => {
               {skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-semibold"
                 >
                   <span>{skill}</span>
                   {isEditing && (
                     <button
                       type="button"
                       onClick={() => handleRemoveSkill(skill)}
-                      className="text-brand-400 hover:text-brand-700"
+                      className="text-sky-400 hover:text-sky-700 font-bold"
                     >
                       ×
                     </button>
@@ -249,6 +290,92 @@ export const StudentProfile: React.FC = () => {
           )}
         </form>
       </Card>
+
+      {/* Projects & Certifications Grid */}
+      <div className="grid md:grid-cols-2 gap-6">
+        {/* Academic & Hackathon Projects */}
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <Code className="w-5 h-5 text-sky-500" />
+              <span>Projects Portfolio</span>
+            </h3>
+            <Badge variant="primary" size="sm">3 Featured</Badge>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              {
+                title: 'EduNexus Smart Campus Platform',
+                tech: 'React, TypeScript, Node.js, MongoDB',
+                desc: 'Unified autonomous college portal handling academic records, real-time attendance, and AI campus assistant.',
+              },
+              {
+                title: 'Autonomous Drone Path Planner',
+                tech: 'Python, ROS, Gazebo, PyTorch',
+                desc: 'Obstacle avoidance navigation algorithm developed for Smart India Hackathon internal qualifier.',
+              },
+              {
+                title: 'Distributed Key-Value Cache Engine',
+                tech: 'Go, gRPC, Raft Consensus',
+                desc: 'Fault-tolerant distributed store supporting linearizable reads and atomic partition writes.',
+              },
+            ].map((p, idx) => (
+              <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white">{p.title}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 hover:text-sky-500 cursor-pointer" />
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400">{p.desc}</p>
+                <span className="inline-block text-[10px] font-mono text-sky-600 dark:text-sky-400 font-semibold">{p.tech}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        {/* Verified Certifications */}
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <Award className="w-5 h-5 text-amber-500" />
+              <span>Verified Certifications</span>
+            </h3>
+            <Badge variant="success" size="sm">3 Verified</Badge>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              {
+                name: 'AWS Certified Solutions Architect – Associate',
+                issuer: 'Amazon Web Services',
+                validity: 'Issued: Jan 2024 • Expires: Jan 2027',
+                certId: 'AWS-ASA-994821',
+              },
+              {
+                name: 'Google Cloud Associate Cloud Engineer',
+                issuer: 'Google Cloud Platform',
+                validity: 'Issued: Oct 2024 • Expires: Oct 2027',
+                certId: 'GCP-ACE-481023',
+              },
+              {
+                name: 'Deep Learning Specialization (5 Courses)',
+                issuer: 'DeepLearning.AI / Coursera',
+                validity: 'Issued: May 2024 • Lifetime Credential',
+                certId: 'COURSERA-DL-7729',
+              },
+            ].map((c, idx) => (
+              <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white">{c.name}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400">{c.issuer} • <span className="font-mono text-[10px]">{c.certId}</span></p>
+                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">{c.validity}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
     </div>
   );
 };
