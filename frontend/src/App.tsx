@@ -35,6 +35,7 @@ import { FacultyDashboard } from './pages/faculty/FacultyDashboard';
 import { HodDashboard } from './pages/hod/HodDashboard';
 import { PlacementOfficerDashboard } from './pages/placement/PlacementOfficerDashboard';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { AlumniDashboard } from './pages/alumni/AlumniDashboard';
 
 export const App: React.FC = () => {
   return (
@@ -148,7 +149,7 @@ export const App: React.FC = () => {
           <ProtectedRoute allowedRoles={['ALUMNI']}>
             <DashboardLayout>
               <Routes>
-                <Route path="dashboard" element={<StudentDashboard />} />
+                <Route path="dashboard" element={<AlumniDashboard />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>

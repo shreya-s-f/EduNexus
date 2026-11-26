@@ -12,15 +12,16 @@ import {
   AlertCircle,
   Sparkles,
   LogOut,
-  Sun,
-  Moon,
+  SunMedium,
+  MoonStar,
   Menu,
   X,
   User as UserIcon,
   Compass,
   Bus,
   BedDouble,
-  ShieldAlert,
+  Siren,
+  Users,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -70,8 +71,20 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         { label: 'Placement Hub', href: '/placement/dashboard', icon: LayoutDashboard },
         { label: 'Placement Drives', href: '/placements', icon: Briefcase },
         { label: 'Student Applications', href: '/placements', icon: FileText },
-        { label: 'Alumni Network', href: '/alumni', icon: GraduationCap },
+        { label: 'Alumni Network', href: '/alumni/dashboard', icon: GraduationCap },
         { label: 'Campus AI', href: '/ai-assistant', icon: Sparkles },
+      ];
+    }
+
+    if (role === 'ALUMNI') {
+      return [
+        { label: 'Alumni Hub', href: '/alumni/dashboard', icon: LayoutDashboard },
+        { label: 'Mentorship Desk', href: '/alumni/dashboard', icon: Users },
+        { label: 'Job Referrals Board', href: '/alumni/dashboard', icon: Briefcase },
+        { label: 'Campus Events', href: '/events', icon: Calendar },
+        { label: 'Campus Gallery', href: '/gallery', icon: Compass },
+        { label: 'Central Library', href: '/library', icon: BookOpen },
+        { label: 'Campus AI Assistant', href: '/ai-assistant', icon: Sparkles },
       ];
     }
 
@@ -190,13 +203,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         <div className="p-4 border-t border-slate-200/80 dark:border-zinc-800 space-y-2">
           <Link
             to="/emergency"
-            className="flex items-center justify-between p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs font-bold border border-red-200 dark:border-red-900/60"
+            className="flex items-center justify-between p-2.5 rounded-xl bg-red-500/10 hover:bg-red-600 border border-red-500/30 text-red-600 hover:text-white dark:text-red-400 dark:hover:text-white transition-all text-xs font-bold shadow-2xs"
           >
             <div className="flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-red-600 animate-pulse" />
+              <Siren className="w-4 h-4 animate-bounce" />
               <span>Emergency SOS</span>
             </div>
-            <span className="text-[10px] bg-red-200 dark:bg-red-900/80 px-1.5 py-0.5 rounded text-red-900 dark:text-red-200">24/7</span>
+            <span className="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded font-black">24/7</span>
           </Link>
 
           <button
@@ -235,12 +248,30 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             </Link>
 
+            {/* Dual State Theme Switcher */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-900"
+              className="relative p-1 rounded-full bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-1 transition-all hover:border-slate-300 dark:hover:border-zinc-700 shadow-2xs"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
+              <div
+                className={`p-1 rounded-full transition-all duration-300 ${
+                  theme === 'light'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm rotate-0 scale-105'
+                    : 'text-slate-400 dark:text-zinc-500 hover:text-slate-700'
+                }`}
+              >
+                <SunMedium className="w-3.5 h-3.5" />
+              </div>
+              <div
+                className={`p-1 rounded-full transition-all duration-300 ${
+                  theme === 'dark'
+                    ? 'bg-sky-500 text-white shadow-sm rotate-0 scale-105'
+                    : 'text-slate-400 dark:text-zinc-500 hover:text-slate-700'
+                }`}
+              >
+                <MoonStar className="w-3.5 h-3.5" />
+              </div>
             </button>
 
             <div className="h-6 w-px bg-slate-200 dark:bg-zinc-800" />
