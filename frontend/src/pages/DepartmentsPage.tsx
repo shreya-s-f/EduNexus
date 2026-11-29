@@ -26,19 +26,29 @@ export const DepartmentsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 py-10 space-y-10">
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <Badge variant="primary">Academic Units</Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Engineering & Technological Departments
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-          Six multidisciplinary departments offering undergraduate B.E., postgraduate M.Tech, and doctoral
-          Ph.D. degree programs backed by industry centers of excellence.
-        </p>
+    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 space-y-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 dark:border-zinc-800 pb-8">
+        <div className="max-w-3xl space-y-3">
+          <Badge variant="primary">Academic Units • BEC Bagalkote</Badge>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+            Engineering & Technology Departments
+          </h1>
+          <p className="text-slate-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed text-justify-clean">
+            Basaveshwar Engineering College houses six multidisciplinary engineering departments offering undergraduate
+            B.E., postgraduate M.Tech, and doctoral Ph.D. degree programs backed by state-of-the-art research laboratories,
+            high-performance computing clusters, and industry centers of excellence in Vidyagiri, Bagalkot.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <Link to="/campus-map">
+            <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+              📍 View on Campus Map
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
         {departments.map((dept) => (
           <Card key={dept.code} hover className="overflow-hidden flex flex-col justify-between">
             <div>

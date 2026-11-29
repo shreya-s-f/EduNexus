@@ -47,13 +47,20 @@ export const DepartmentDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 py-10 space-y-12">
-      <Link to="/departments">
-        <Button variant="ghost" size="sm" className="gap-2">
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Departments</span>
-        </Button>
-      </Link>
+    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 space-y-12">
+      <div className="flex items-center justify-between">
+        <Link to="/departments">
+          <Button variant="ghost" size="sm" className="gap-2">
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to All Departments</span>
+          </Button>
+        </Link>
+        <Link to="/campus-map">
+          <Button variant="outline" size="sm" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+            📍 Locate {department.code} on Campus Map
+          </Button>
+        </Link>
+      </div>
 
       {/* Header Banner */}
       <div className="relative rounded-3xl overflow-hidden shadow-card h-80">
@@ -63,12 +70,12 @@ export const DepartmentDetailPage: React.FC = () => {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent flex items-end p-8 sm:p-12">
-          <div className="text-white space-y-2">
-            <span className="px-3 py-1 rounded-full bg-brand-500 text-xs font-bold uppercase tracking-wider">
-              {department.code} Department
+          <div className="text-white space-y-2 max-w-4xl">
+            <span className="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider">
+              {department.code} Department • BEC Bagalkote
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold">{department.name}</h1>
-            <p className="text-sm text-slate-300 max-w-2xl">{department.description}</p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black">{department.name}</h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed text-justify-clean">{department.description}</p>
           </div>
         </div>
       </div>
@@ -81,7 +88,7 @@ export const DepartmentDetailPage: React.FC = () => {
               <BookOpen className="w-5 h-5 text-brand-500" />
               <span>Vision & Mission</span>
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic">
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic text-justify-clean">
               "{department.vision}"
             </p>
             <div className="space-y-2 pt-2">
