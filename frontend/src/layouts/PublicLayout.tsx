@@ -12,7 +12,7 @@ export const PublicLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 transition-colors">
       <Navbar onOpenSearch={() => setIsSearchOpen(true)} />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full overflow-x-hidden">
         <Outlet />
       </main>
 
