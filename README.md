@@ -60,9 +60,11 @@ EduNexus is a modern, production-quality, full-stack smart college campus inform
 * Application workflow: `Applied` ➔ `Shortlisted` ➔ `Assessment` ➔ `Interview` ➔ `Selected` / `Rejected`.
 * Corporate recruitment analytics with package distribution tiers.
 
-### 6. 🗺️ Interactive Campus Map & Wayfinding
-* Visual campus map with pin markers and building coordinates.
-* **Precise Wayfinding:** Search for any location to obtain `Building` ➔ `Floor` ➔ `Room Number` directions.
+### 6. 🗺️ Interactive Karnataka State Map & 93-Acre Campus Wayfinding
+* **Karnataka State Map with Bagalkot Coordinates:** Interactive custom SVG map of Karnataka with a pulsing GPS beacon pinpointing Basaveshwar Engineering College at `16.1853° N, 75.6968° E` (Elevation: 533m MSL). Shows transit lines to Hubballi (125 km), Belagavi (140 km), and Bengaluru (480 km), connectivity by Air, Rail, and Road, and direct Google Maps navigation.
+* **93-Acre Vidyagiri Master Campus Plan:** Detailed dual-tab switchboard profiling all 6 engineering departments (ISE, CSE, ECE, ME, CV, EEE), student residential halls (Boys Hostel Blocks A, B, C; Girls Hostel Kaveri & Netravati Blocks), Central Library, Golden Jubilee Auditorium, Central Canteen, and Trauma Pavilion.
+* **Turn-by-Turn Wayfinding Breadcrumbs:** Search or filter any zone to receive instant `Building ➔ Floor ➔ Room Number` directions with operational timings and direct hotline extensions.
+* **100% Full-Screen Edge-to-Edge Experience:** No restrictive container bottlenecks, fluid responsiveness from mobile to 4K displays, with clean text justification (`text-justify-clean`).
 
 ### 7. 📑 Academics, Timetable, Exams & Grievance Desk
 * Weekly Monday–Saturday visual timetable with period slots, faculty names, and hall assignments.
