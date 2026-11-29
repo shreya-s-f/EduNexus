@@ -14,6 +14,8 @@ import {
   Box,
   Zap,
   Award,
+  MapPin,
+  Compass,
 } from 'lucide-react';
 import { HeroCarousel } from '../components/home/HeroCarousel';
 import { Button } from '../components/common/Button';
@@ -155,12 +157,12 @@ export const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="w-full space-y-16 lg:space-y-24 pb-16">
-      {/* 1. Hero Carousel - 100% Width with New College Photo */}
+    <div className="w-full space-y-12 lg:space-y-16 pb-16">
+      {/* 1. Hero Carousel - 100% Screen Fitted Edge-to-Edge with College Photo */}
       <HeroCarousel />
 
       {/* 2. Campus Statistics Grid - 100% Fluid Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full">
           {stats.map((s, idx) => {
             const Icon = s.icon;
@@ -184,8 +186,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. About EduNexus Highlight Section with New High-Res College Photo */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      {/* 3. About EduNexus Highlight Section */}
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs font-bold text-red-600 dark:text-red-400">
@@ -255,8 +257,80 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 3.5. Grand College Campus Panoramic Showcase - 100% Fully Fitted to Screen Edge-to-Edge */}
+      <section className="relative w-full h-[620px] sm:h-[720px] lg:h-[86vh] min-h-[580px] overflow-hidden my-6 border-y border-slate-200/80 dark:border-zinc-800">
+        <img
+          src="/college-campus.jpg"
+          alt="Basaveshwar Engineering College Bagalkote Panoramic Campus"
+          className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-1000 ease-out"
+        />
+        {/* Dynamic Dark Gradient Overlays for High Contrast Readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
+
+        {/* Floating Glassmorphism Hero Panel directly over the fitted image */}
+        <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-12 lg:p-16 text-white z-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="px-4 py-1.5 rounded-full bg-red-600/95 text-white font-black text-xs uppercase tracking-widest shadow-3d-red">
+              93-Acre Vidyagiri Hillock Campus
+            </span>
+            <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-sky-400" />
+              <span>16.1853° N, 75.6968° E • Elevation 533m MSL</span>
+            </span>
+            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/50 text-xs font-bold text-emerald-300">
+              NAAC 'A' Grade (2024–2029)
+            </span>
+          </div>
+
+          <div className="max-w-3xl space-y-4 my-auto">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight drop-shadow-md">
+              Basaveshwar Engineering College, Bagalkote
+            </h2>
+            <p className="text-white/90 text-sm sm:text-base leading-relaxed text-justify-clean drop-shadow max-w-2xl">
+              Established in 1963 by Biluru Gurubasava Mahaswamiji under B.V.V. Sangha, this premier Government-Aided
+              Autonomous institute houses state-of-the-art research laboratories, modern computing clusters, and student
+              hostels nestled atop the scenic Vidyagiri hillocks in Bagalkote, Karnataka.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link to="/campus-map">
+                <Button size="lg" variant="primary" className="shadow-3d-red font-bold">
+                  📍 Interactive Campus & Karnataka Map
+                </Button>
+              </Link>
+              <Link to="/about">
+                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-md border-white/40 text-white hover:bg-white/20 font-bold">
+                  About 60-Year Legacy
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom telemetry banner inside photo */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-white/20 max-w-4xl">
+            <div className="p-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/10">
+              <span className="text-[11px] text-zinc-400 block font-semibold">Campus Estate</span>
+              <span className="text-lg font-black text-white">93 Lush Acres</span>
+            </div>
+            <div className="p-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/10">
+              <span className="text-[11px] text-zinc-400 block font-semibold">Autonomous Since</span>
+              <span className="text-lg font-black text-red-400">2007 (VTU Perm.)</span>
+            </div>
+            <div className="p-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/10">
+              <span className="text-[11px] text-zinc-400 block font-semibold">Research Centers</span>
+              <span className="text-lg font-black text-sky-400">10 Recognized</span>
+            </div>
+            <div className="p-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/10">
+              <span className="text-[11px] text-zinc-400 block font-semibold">World Bank Support</span>
+              <span className="text-lg font-black text-emerald-400">TEQIP I, II, III</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Interactive 3D Hologram Cube & Innovation Showcase */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-black border border-zinc-800 p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl w-full">
           {/* Neon Glow Orbs in background */}
           <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-red-600/20 blur-3xl pointer-events-none" />
@@ -301,7 +375,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. Departments Grid with 3D Tilt Cards - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
             <Badge variant="blue">Academic Departments</Badge>
@@ -351,7 +425,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. Placement Highlights with 3D Depth - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="p-8 sm:p-12 rounded-3xl bg-black text-white shadow-2xl relative overflow-hidden border border-zinc-800 w-full">
           <div className="relative z-10 max-w-2xl mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-xs font-bold text-red-300">
@@ -398,7 +472,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. Testimonials - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-10">
           <Badge variant="blue">Student & Alumni Voices</Badge>
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2">
@@ -434,7 +508,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. Call To Action Section - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="w-full rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-8 sm:p-14 text-white text-center shadow-3d-red relative overflow-hidden border border-white/20">
           <div className="max-w-3xl mx-auto space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">

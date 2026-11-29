@@ -56,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
   return (
     <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-200/80 dark:border-zinc-800 transition-colors">
-      <div className="w-full px-4 sm:px-8 lg:px-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Brand Logo with 3D depth and Red, Light Blue, Light Green accents */}
           <Link to="/" className="flex items-center gap-3 group">

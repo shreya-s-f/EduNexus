@@ -110,12 +110,12 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full px-4 sm:px-6 lg:px-10 pt-2 pb-8"
+      className="relative w-full p-0 m-0 overflow-hidden"
       onMouseEnter={() => setIsAutoplay(false)}
       onMouseLeave={() => setIsAutoplay(true)}
     >
-      {/* Official Government Aided Autonomous Banner & CET Codes */}
-      <div className="mb-3 px-4 py-2 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between text-xs text-slate-700 dark:text-zinc-300 gap-2">
+      {/* Official Government Aided Autonomous Banner & CET Codes - Edge-to-Edge */}
+      <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 bg-slate-100/90 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between text-xs text-slate-700 dark:text-zinc-300 gap-2">
         <div className="flex items-center gap-2 font-medium">
           <span className="font-bold text-red-600 dark:text-red-400">B.V.V. Sangha's BEC Bagalkote</span>
           <span className="hidden md:inline">• Government Aided Autonomous College • Affiliated to VTU Belagavi</span>
@@ -134,8 +134,8 @@ export const HeroCarousel: React.FC = () => {
         </div>
       </div>
 
-      {/* 100% Width Carousel Container */}
-      <div className="relative h-[620px] sm:h-[660px] lg:h-[700px] w-full rounded-3xl overflow-hidden shadow-float border border-slate-200/80 dark:border-zinc-800 bg-black">
+      {/* 100% Screen Fitted Edge-to-Edge Carousel - Zero Side Margins */}
+      <div className="relative h-[650px] sm:h-[720px] lg:h-[86vh] min-h-[640px] w-full overflow-hidden bg-black">
         {/* Background Images with smooth crossfade - Clean and unblocked */}
         {slides.map((slide, idx) => (
           <div
@@ -282,8 +282,9 @@ export const HeroCarousel: React.FC = () => {
         </div>
       </div>
 
-      {/* 100% Width Quick Service Pills Bar beneath Hero */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 w-full">
+      {/* 100% Edge-to-Edge Quick Service Pills Bar beneath Hero */}
+      <div className="w-full bg-slate-50/80 dark:bg-black border-b border-slate-200/80 dark:border-zinc-800 px-4 sm:px-8 lg:px-12 py-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         {/* Pill 1: Red Accent */}
         <Card3D glowColor="red" intensity={10}>
           <Link
@@ -347,6 +348,7 @@ export const HeroCarousel: React.FC = () => {
             </div>
           </Link>
         </Card3D>
+        </div>
       </div>
     </section>
   );
