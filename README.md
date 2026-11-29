@@ -23,18 +23,20 @@ EduNexus is a modern, production-quality, full-stack smart college campus inform
 * **Department Showcases:** In-depth pages for ISE, CSE, ECE, ME, CV, and EEE with curriculum, research laboratories, HOD profiles, and program objectives.
 * **Facilities & Amenities:** Digital library, residential hostels, 18-route campus transport fleet, Olympic sports arena, and 24/7 health center.
 * **Campus Gallery:** Filterable visual archives across campus architecture, hackathons, concerts, and graduation.
-* **Campus Emergency SOS:** Quick-dial helpline references for Medical Trauma Care, Security Control Room, Women Safety, and Anti-Ragging Cell.
+* **Campus Emergency SOS Beacon:** High-visibility pulsing radar beacon with `Siren` icon and quick-dial helplines (Medical 108, Campus Control Room +91 8354 234060, Anti-Ragging 1800-180-5522).
+* **Dual-State Theme Slider:** Sleek capsule toggle with `SunMedium` and `MoonStar` icons supporting White & Pure OLED Black (`#000000`) modes.
+* **100% Full-Width Layout:** Spanning the complete browser viewport with genuine Basaveshwar Engineering College Bagalkot photography (`college-campus.jpg`).
 
 ### 2. 🔐 Authentication & Role-Based Access Control (RBAC)
 * JWT Bearer token authentication with bcrypt password hashing.
 * Role-specific navigation, route protection, and API authorization.
-* **6 Dedicated Roles:**
-  1. `STUDENT`: Dashboard, attendance predictor, timetable, SGPA/CGPA result cards, assignments, placements, grievance desk.
-  2. `FACULTY`: Subject schedules, student rosters, interactive attendance marker, assignment creation.
-  3. `HOD`: Department governance, faculty allocation, student counts, average attendance & result metrics.
-  4. `ADMIN`: Executive control center with telemetry, complaint resolution pipelines, and system configuration.
-  5. `PLACEMENT_OFFICER`: Corporate drives, candidate eligibility rules, applicant review, package analytics.
-  6. `ALUMNI`: Alumni directory, student mentorship requests, and career prep discussions.
+* **6 Fully-Functional One-Click Demo Portals (Password: `EduNexus@2026`):**
+  1. `STUDENT` (`student@edunexus.demo`): USN `1EN21IS045`, CGPA 8.7, 87.5% attendance, 75% shortage predictor, official grade card download, duty leave application modal, weekly timetable, portfolio projects & verified AWS/GCP certifications.
+  2. `FACULTY` (`faculty@edunexus.demo`): Dr. K. S. Venkatesh, interactive student roster with present/absent toggles, assignment publisher modal, and lecture notes repository uploader.
+  3. `HOD` (`hod@edunexus.demo`): Dr. B. N. Radhika, departmental KPI telemetry, 24-faculty workload tracker, research laboratories, and circular broadcast engine.
+  4. `PLACEMENT_OFFICER` (`placement@edunexus.demo`): Prof. Sandeep Hegde, active corporate drives (Google, Microsoft, Cisco, Bosch, Infosys), candidate recruitment pipeline, and CTC offer report exporter.
+  5. `ALUMNI` (`alumni@edunexus.demo`): Priyanka Sundaram (Google Staff Engineer), 1-on-1 student mentorship request scheduler, job referrals board, alumni endowment giving tracker, and global chapter directory.
+  6. `ADMIN` (`admin@edunexus.demo`): Complete user management table with role privileges, account suspension toggles, MongoDB Atlas backup dispatcher, and grievance resolution telemetry.
 
 ### 3. 📊 Smart Attendance & Predictive Engine
 * Subject-wise classes held, attended, and percentage calculations.

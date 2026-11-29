@@ -19,6 +19,7 @@ export const StudentAttendancePage: React.FC = () => {
   const [leaveRemarks, setLeaveRemarks] = useState('');
 
   const fallbackSummary: AttendanceSummary = {
+    studentUsn: '1EN21IS045',
     overall: {
       percentage: 87.5,
       totalAttended: 213,
@@ -38,6 +39,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 8,
+        status: 'Good',
       },
       {
         code: '21IS52',
@@ -49,6 +51,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 10,
+        status: 'Good',
       },
       {
         code: '21IS53',
@@ -60,6 +63,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 7,
+        status: 'Good',
       },
       {
         code: '21IS54',
@@ -71,6 +75,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 5,
+        status: 'Good',
       },
       {
         code: '21IS55',
@@ -82,6 +87,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: true,
         classesNeededFor75: 6,
         classesCanBunk: 0,
+        status: 'Warning',
       },
       {
         code: '21ISL56',
@@ -93,6 +99,7 @@ export const StudentAttendancePage: React.FC = () => {
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 4,
+        status: 'Good',
       },
     ],
   };
