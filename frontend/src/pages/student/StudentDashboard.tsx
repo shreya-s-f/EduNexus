@@ -94,7 +94,7 @@ export const StudentDashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-8">
       {/* 3D Welcome Banner with Red & Light Blue Gradient */}
       <div className="rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-6 sm:p-8 text-white shadow-3d-red flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden border border-white/20">
         <div className="space-y-2 z-10">

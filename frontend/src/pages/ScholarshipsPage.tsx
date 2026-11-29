@@ -45,7 +45,7 @@ export const ScholarshipsPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-10">
+    <div className="w-full space-y-8">
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <Badge variant="primary">Financial Aid & Merit Grants</Badge>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">

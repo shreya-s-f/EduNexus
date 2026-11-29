@@ -30,7 +30,7 @@ export const NoticeBoardPage: React.FC = () => {
   }, [selectedCategory, search]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="w-full space-y-8">
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
           Digital Campus Notice Board

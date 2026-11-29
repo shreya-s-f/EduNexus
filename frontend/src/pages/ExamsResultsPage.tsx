@@ -139,7 +139,7 @@ export const ExamsResultsPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-8 space-y-8">
+    <div className="w-full space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

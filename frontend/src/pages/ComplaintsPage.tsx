@@ -146,7 +146,7 @@ export const ComplaintsPage: React.FC = () => {
     : complaints.filter((c) => c.status === selectedFilter);
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto px-4 py-8">
+    <div className="w-full space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold mb-2">
