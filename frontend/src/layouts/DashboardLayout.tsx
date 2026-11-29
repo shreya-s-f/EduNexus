@@ -283,7 +283,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </header>
 
         {/* Injected Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 xl:p-10 w-full min-w-0">{children}</main>
       </div>
     </div>
   );

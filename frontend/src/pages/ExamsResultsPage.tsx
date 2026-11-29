@@ -139,7 +139,7 @@ export const ExamsResultsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -150,8 +150,8 @@ export const ExamsResultsPage: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
             Examinations, Hall Tickets & Results
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">
-            Department of Information Science & Engineering • USN: 1EN21IS045
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1 text-justify-clean">
+            Department of Information Science & Engineering • USN: 1EN21IS045 • Autonomous Grading System (10-Point Scale)
           </p>
         </div>
         <div className="flex items-center gap-2">
