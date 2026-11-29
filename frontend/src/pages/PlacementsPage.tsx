@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
@@ -58,56 +59,123 @@ export const PlacementsPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 py-10 space-y-12">
+    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 space-y-12">
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <Badge variant="primary">Campus Placements & Corporate Relations</Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Where Ambition Meets Global Industry
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-          Consistently achieving tier-1 corporate recruitments across software engineering, artificial intelligence,
-          cloud systems, and core manufacturing.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 dark:border-zinc-800 pb-8">
+        <div className="max-w-3xl space-y-3">
+          <Badge variant="primary">Campus Placements & Corporate Relations • BEC Bagalkote</Badge>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+            Where Ambition Meets Global Industry
+          </h1>
+          <p className="text-slate-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed text-justify-clean">
+            Basaveshwar Engineering College has maintained an unblemished placement track record for six decades.
+            Backed by our autonomous curriculum, industry-sponsored incubation labs, and rigorous soft-skills bootcamps,
+            over 150 multinational corporations recruit directly from our 93-acre Vidyagiri campus annually.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <Link to="/campus-map" className="inline-block">
+            <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+              📍 Training & Placement Cell Map
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Metrics Banner */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-6 text-center">
-          <TrendingUp className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
-          <h3 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+        <Card className="p-6 text-center border-t-4 border-t-red-500 shadow-sm hover:shadow-md transition-shadow">
+          <TrendingUp className="w-8 h-8 text-red-500 mx-auto mb-2" />
+          <h3 className="text-3xl font-black text-slate-900 dark:text-white">
             {analytics?.highestPackage || '₹48.0 LPA'}
           </h3>
-          <p className="text-xs text-slate-500 font-semibold mt-1">Highest Package Offered</p>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 font-semibold mt-1">Highest Package (Atlassian / Microsoft)</p>
         </Card>
-        <Card className="p-6 text-center">
-          <Award className="w-8 h-8 text-brand-500 mx-auto mb-2" />
-          <h3 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+        <Card className="p-6 text-center border-t-4 border-t-sky-500 shadow-sm hover:shadow-md transition-shadow">
+          <Award className="w-8 h-8 text-sky-500 mx-auto mb-2" />
+          <h3 className="text-3xl font-black text-slate-900 dark:text-white">
             {analytics?.averagePackage || '₹9.4 LPA'}
           </h3>
-          <p className="text-xs text-slate-500 font-semibold mt-1">Average CTC Across Campus</p>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 font-semibold mt-1">Average CTC Across All Branches</p>
         </Card>
-        <Card className="p-6 text-center">
-          <Building className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-          <h3 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+        <Card className="p-6 text-center border-t-4 border-t-emerald-500 shadow-sm hover:shadow-md transition-shadow">
+          <Building className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
+          <h3 className="text-3xl font-black text-slate-900 dark:text-white">
             {analytics?.totalCompanies || 154}+
           </h3>
-          <p className="text-xs text-slate-500 font-semibold mt-1">Visiting Corporate Partners</p>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 font-semibold mt-1">Visiting Corporate Partners</p>
         </Card>
-        <Card className="p-6 text-center">
+        <Card className="p-6 text-center border-t-4 border-t-amber-500 shadow-sm hover:shadow-md transition-shadow">
           <Briefcase className="w-8 h-8 text-amber-500 mx-auto mb-2" />
-          <h3 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+          <h3 className="text-3xl font-black text-slate-900 dark:text-white">
             {analytics?.placementPercentage || '96.4%'}
           </h3>
-          <p className="text-xs text-slate-500 font-semibold mt-1">Placement Success Rate</p>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 font-semibold mt-1">Placement Success Ratio</p>
         </Card>
+      </div>
+
+      {/* Salary Tiers Showcase */}
+      <div className="space-y-4">
+        <h2 className="text-2xl font-black text-slate-900 dark:text-white">Campus Recruitment Tiers</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-red-500/10 via-rose-500/5 to-transparent border border-red-500/30">
+            <span className="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider">
+              Super Dream Tier
+            </span>
+            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-3">₹25.0 - ₹48.0 LPA</h4>
+            <p className="text-xs text-slate-600 dark:text-zinc-300 mt-2 text-justify-clean">
+              Exclusive R&D roles in distributed cloud systems, AI/ML compilers, algorithmic trading, and autonomous systems.
+            </p>
+            <div className="flex flex-wrap gap-1.5 mt-4">
+              {['Amazon', 'Microsoft', 'Atlassian', 'Cisco', 'Adobe'].map((comp, idx) => (
+                <span key={idx} className="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-zinc-800 font-semibold border border-red-200 dark:border-zinc-700">
+                  {comp}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-sky-500/10 via-blue-500/5 to-transparent border border-sky-500/30">
+            <span className="px-3 py-1 rounded-full bg-sky-600 text-white text-[11px] font-black uppercase tracking-wider">
+              Dream Tier
+            </span>
+            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-3">₹12.0 - ₹24.0 LPA</h4>
+            <p className="text-xs text-slate-600 dark:text-zinc-300 mt-2 text-justify-clean">
+              Specialist engineering positions in full-stack architecture, DevOps, embedded automotive firmware, and enterprise analytics.
+            </p>
+            <div className="flex flex-wrap gap-1.5 mt-4">
+              {['Oracle', 'SAP Labs', 'Bosch', 'Juniper', 'Robert Bosch'].map((comp, idx) => (
+                <span key={idx} className="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-zinc-800 font-semibold border border-sky-200 dark:border-zinc-700">
+                  {comp}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30">
+            <span className="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase tracking-wider">
+              Star Campus Tier
+            </span>
+            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-3">₹6.5 - ₹11.5 LPA</h4>
+            <p className="text-xs text-slate-600 dark:text-zinc-300 mt-2 text-justify-clean">
+              Accelerated high-growth tech associate programs, systems engineering, digital infrastructure, and consulting.
+            </p>
+            <div className="flex flex-wrap gap-1.5 mt-4">
+              {['TCS Digital', 'Infosys PP', 'Cognizant Elevate', 'Wipro Turbo'].map((comp, idx) => (
+                <span key={idx} className="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-zinc-800 font-semibold border border-emerald-200 dark:border-zinc-700">
+                  {comp}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Active Job Opportunities */}
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Active Placement Drives</h2>
-          <p className="text-sm text-slate-500">Explore open full-time and internship offers currently accepting student applications.</p>
+          <h2 className="text-2xl font-black text-slate-900 dark:text-white">Active Placement Drives & Campus Interviews</h2>
+          <p className="text-sm text-slate-500 dark:text-zinc-400">Explore open full-time offers and internships currently accepting online applications from eligible students.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
