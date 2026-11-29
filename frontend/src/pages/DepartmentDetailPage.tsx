@@ -47,7 +47,7 @@ export const DepartmentDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 space-y-12">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div className="flex items-center justify-between">
         <Link to="/departments">
           <Button variant="ghost" size="sm" className="gap-2">

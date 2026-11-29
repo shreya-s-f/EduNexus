@@ -20,9 +20,9 @@ import {
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 py-10 space-y-16">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Header Banner */}
-      <div className="text-center max-w-4xl mx-auto space-y-4">
+      <div className="text-center w-full space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs font-bold text-red-600 dark:text-red-400">
           <ShieldCheck className="w-4 h-4 text-red-500" />
           <span>B.V.V. Sangha's Heritage • Established 1963</span>

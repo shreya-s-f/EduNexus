@@ -253,7 +253,7 @@ export const CampusMapPage: React.FC = () => {
   });
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-10 space-y-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold">
