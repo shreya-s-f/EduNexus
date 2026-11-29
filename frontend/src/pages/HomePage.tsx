@@ -160,7 +160,7 @@ export const HomePage: React.FC = () => {
       <HeroCarousel />
 
       {/* 2. Campus Statistics Grid - 100% Fluid Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full">
           {stats.map((s, idx) => {
             const Icon = s.icon;
@@ -195,10 +195,10 @@ export const HomePage: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
               A Unified Intelligent Ecosystem Built for Modern Universities.
             </h2>
-            <p className="text-slate-600 dark:text-zinc-300 leading-relaxed text-base">
-              Founded in 1963 under B.V.V. Sangha, Basaveshwar Engineering College is a Government-Aided Autonomous
+            <p className="text-slate-600 dark:text-zinc-300 leading-relaxed text-base text-justify-clean">
+              Founded in 1963 under B.V.V. Sangha, Basaveshwar Engineering College is a premier Government-Aided Autonomous
               institution permanently affiliated to VTU Belagavi, accredited by NAAC with 'A' Grade (2024–2029), and supported
-              by the World Bank under TEQIP. EduNexus brings students, distinguished faculty, heads of departments,
+              by the World Bank under TEQIP. Sprawled across a scenic 93-acre hillock campus in Vidyagiri, Bagalkot, EduNexus brings students, distinguished faculty, heads of departments,
               and corporate recruiters into one synchronized smart campus platform.
             </p>
 
@@ -218,10 +218,15 @@ export const HomePage: React.FC = () => {
 
             <div className="pt-4 flex flex-wrap gap-4">
               <Link to="/about">
-                <Button variant="primary">Learn More About BEC Campus</Button>
+                <Button variant="primary">Learn More About BEC</Button>
+              </Link>
+              <Link to="/campus-map">
+                <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+                  📍 Karnataka Campus Map
+                </Button>
               </Link>
               <Link to="/ai-assistant">
-                <Button variant="lightblue">Try BEC AI Assistant</Button>
+                <Button variant="lightblue">Ask Campus AI</Button>
               </Link>
             </div>
           </div>
@@ -251,7 +256,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. Interactive 3D Hologram Cube & Innovation Showcase */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="rounded-3xl bg-black border border-zinc-800 p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl w-full">
           {/* Neon Glow Orbs in background */}
           <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-red-600/20 blur-3xl pointer-events-none" />
@@ -267,7 +272,7 @@ export const HomePage: React.FC = () => {
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                 Immersive 3D Spatial Campus Experience.
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-justify-clean">
                 EduNexus integrates modern spatial computing patterns with GPU-accelerated 3D shaders,
                 interactive perspective projection, and live campus data streaming. Explore BEC Bagalkote
                 laboratories, hostel complexes, and placement drives in real-time.
@@ -296,14 +301,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. Departments Grid with 3D Tilt Cards - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
             <Badge variant="blue">Academic Departments</Badge>
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2">
               Our Academic Departments
             </h2>
-            <p className="text-slate-500 dark:text-zinc-400 text-sm mt-1">
+            <p className="text-slate-500 dark:text-zinc-400 text-sm mt-1 text-justify-clean">
               Accredited degree programs with industry-aligned curricula and cutting-edge research labs at BEC Bagalkote.
             </p>
           </div>
@@ -329,7 +334,7 @@ export const HomePage: React.FC = () => {
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
                     {dept.name}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">
+                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed mb-6 text-justify-clean">
                     {dept.desc}
                   </p>
                 </div>
@@ -346,7 +351,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. Placement Highlights with 3D Depth - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="p-8 sm:p-12 rounded-3xl bg-black text-white shadow-2xl relative overflow-hidden border border-zinc-800 w-full">
           <div className="relative z-10 max-w-2xl mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-xs font-bold text-red-300">
@@ -356,7 +361,7 @@ export const HomePage: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">
               Leading the Industry with Unmatched Placements.
             </h2>
-            <p className="text-slate-300 text-sm mt-2">
+            <p className="text-slate-300 text-sm mt-2 text-justify-clean">
               Over 150 recruiters visit our Bagalkote campus every year, offering lucrative packages and global
               internship opportunities.
             </p>
@@ -393,7 +398,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. Testimonials - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="text-center max-w-xl mx-auto mb-10">
           <Badge variant="blue">Student & Alumni Voices</Badge>
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2">
@@ -407,7 +412,7 @@ export const HomePage: React.FC = () => {
               <div className="p-8 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full flex flex-col justify-between">
                 <div>
                   <Quote className="w-10 h-10 text-red-400 mb-4" />
-                  <p className="text-base text-slate-700 dark:text-zinc-300 italic mb-6 leading-relaxed">
+                  <p className="text-base text-slate-700 dark:text-zinc-300 italic mb-6 leading-relaxed text-justify-clean">
                     "{t.text}"
                   </p>
                 </div>
@@ -429,13 +434,13 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. Call To Action Section - 100% Width */}
-      <section className="w-full px-4 sm:px-8 lg:px-12">
+      <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="w-full rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-8 sm:p-14 text-white text-center shadow-3d-red relative overflow-hidden border border-white/20">
           <div className="max-w-3xl mx-auto space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               Ready to Experience EduNexus at BEC Bagalkote?
             </h2>
-            <p className="text-white/90 text-sm sm:text-base">
+            <p className="text-white/90 text-sm sm:text-base text-justify-clean">
               Step into the smart university era. Access schedules, check grades, ask the AI assistant,
               and apply for dream placements with one unified credential at Basaveshwar Engineering College.
             </p>
