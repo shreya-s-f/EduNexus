@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Building,
   GraduationCap,
+  MapPin,
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { Card3D } from '../3d/Card3D';
@@ -156,95 +157,173 @@ export const HeroCarousel: React.FC = () => {
         ))}
 
         {/* Foreground Content - Pristine & High Contrast */}
-        <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-10 lg:p-14 text-white max-w-4xl">
-          {/* Top Pills with Red & Light Blue accents */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-sky-400/50 text-xs font-semibold tracking-wide text-sky-300 uppercase shadow-glow-blue">
-              <Sparkles className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
-              <span>{active.tag}</span>
-            </div>
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 backdrop-blur-md border border-red-500/50 text-xs font-medium text-red-200 shadow-glow-red">
-              <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
-              <span>BEC EduNexus Connected Campus</span>
-            </div>
-          </div>
+        <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-12 lg:p-16 text-white max-w-5xl">
+          {currentSlide === 0 ? (
+            /* Slide 1: Exact BEC Bagalkote 93-Acre Campus Showcase */
+            <>
+              {/* Top Badges */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-3d-red">
+                  93-Acre Vidyagiri Hillock Campus
+                </span>
+                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-semibold text-sky-300 flex items-center gap-1.5 shadow-sm">
+                  <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                  <span>16.1853° N, 75.6968° E • Elevation 533m MSL</span>
+                </span>
+                <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/50 text-xs font-bold text-emerald-300 shadow-sm">
+                  NAAC 'A' Grade (2024–2029)
+                </span>
+              </div>
 
-          {/* Main Title & Description */}
-          <div className="space-y-4 my-auto">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
-              {active.title}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-sky-300 drop-shadow">
-                {active.highlight}
-              </span>
-            </h1>
+              {/* Title & Description */}
+              <div className="space-y-4 my-auto max-w-4xl">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] drop-shadow-md">
+                  Basaveshwar Engineering College, Bagalkote
+                </h1>
+                <p className="text-base sm:text-lg text-slate-100 max-w-3xl font-normal leading-relaxed text-justify-clean drop-shadow">
+                  Established in 1963 by Biluru Gurubasava Mahaswamiji under B.V.V. Sangha, this premier Government-Aided
+                  Autonomous institute houses state-of-the-art research laboratories, modern computing clusters, and student
+                  hostels nestled atop the scenic Vidyagiri hillocks in Bagalkote, Karnataka.
+                </p>
 
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl font-normal leading-relaxed">
-              {active.subtitle}
-            </p>
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-4 pt-3">
+                  <Link to="/campus-map">
+                    <Button size="lg" variant="primary" className="shadow-3d-red font-bold">
+                      📍 Interactive Campus & Karnataka Map
+                    </Button>
+                  </Link>
+                  <Link to="/about">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="bg-black/50 hover:bg-black/70 border-white/40 text-white backdrop-blur-md hover:border-white font-bold"
+                    >
+                      About 60-Year Legacy
+                    </Button>
+                  </Link>
+                  <Link to="/login">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="bg-sky-950/40 hover:bg-sky-950/60 border-sky-400/50 text-sky-200 backdrop-blur-md font-bold"
+                    >
+                      Student Login
+                    </Button>
+                  </Link>
+                </div>
+              </div>
 
-            {/* CTAs with 3D Depth */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <Link to={active.actionLink}>
-                <Button size="lg" variant="primary" className="shadow-3d-red group">
-                  <span>{active.actionText}</span>
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-              <Link to="/login">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="bg-black/40 hover:bg-black/60 border-sky-400/50 text-white backdrop-blur-md hover:border-sky-300 shadow-3d-blue/20"
-                >
-                  Student Portal Login
-                </Button>
-              </Link>
-              <Link to="/campus-map">
-                <button className="flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-white px-3 py-2 transition-colors">
-                  <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
-                    <Compass className="w-4 h-4 text-sky-400" />
+              {/* 4-Card Telemetry Grid on First Photo */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-white/20 w-full max-w-4xl">
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 shadow-sm">
+                  <span className="text-[11px] text-zinc-400 block font-semibold">Campus Estate</span>
+                  <span className="text-lg sm:text-xl font-black text-white">93 Lush Acres</span>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 shadow-sm">
+                  <span className="text-[11px] text-zinc-400 block font-semibold">Autonomous Since</span>
+                  <span className="text-lg sm:text-xl font-black text-red-400">2007 (VTU Perm.)</span>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 shadow-sm">
+                  <span className="text-[11px] text-zinc-400 block font-semibold">Research Centers</span>
+                  <span className="text-lg sm:text-xl font-black text-sky-400">10 Recognized</span>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 shadow-sm">
+                  <span className="text-[11px] text-zinc-400 block font-semibold">World Bank Support</span>
+                  <span className="text-lg sm:text-xl font-black text-emerald-400">TEQIP I, II, III</span>
+                </div>
+              </div>
+            </>
+          ) : (
+            /* Slides 2, 3, 4: Dynamic Theme Slides */
+            <>
+              {/* Top Pills with Red & Light Blue accents */}
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-sky-400/50 text-xs font-semibold tracking-wide text-sky-300 uppercase shadow-glow-blue">
+                  <Sparkles className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
+                  <span>{active.tag}</span>
+                </div>
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 backdrop-blur-md border border-red-500/50 text-xs font-medium text-red-200 shadow-glow-red">
+                  <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
+                  <span>BEC EduNexus Connected Campus</span>
+                </div>
+              </div>
+
+              {/* Main Title & Description */}
+              <div className="space-y-4 my-auto">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                  {active.title}{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-sky-300 drop-shadow">
+                    {active.highlight}
+                  </span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-slate-200 max-w-2xl font-normal leading-relaxed text-justify-clean">
+                  {active.subtitle}
+                </p>
+
+                {/* CTAs with 3D Depth */}
+                <div className="flex flex-wrap items-center gap-4 pt-4">
+                  <Link to={active.actionLink}>
+                    <Button size="lg" variant="primary" className="shadow-3d-red group">
+                      <span>{active.actionText}</span>
+                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                  <Link to="/login">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="bg-black/40 hover:bg-black/60 border-sky-400/50 text-white backdrop-blur-md hover:border-sky-300 shadow-3d-blue/20"
+                    >
+                      Student Portal Login
+                    </Button>
+                  </Link>
+                  <Link to="/campus-map">
+                    <button className="flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-white px-3 py-2 transition-colors">
+                      <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
+                        <Compass className="w-4 h-4 text-sky-400" />
+                      </div>
+                      <span>Virtual Map</span>
+                    </button>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Floating Metric Cards at bottom */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/15">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-emerald-500/40 hover:border-emerald-400 transition-all hover:scale-[1.02] shadow-3d-green/20">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs text-emerald-200">{active.stat1.label}</span>
                   </div>
-                  <span>Virtual Map</span>
-                </button>
-              </Link>
-            </div>
-          </div>
+                  <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
+                    {active.stat1.value}
+                  </p>
+                </div>
 
-          {/* Floating Metric Cards at bottom */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/15">
-            {/* Stat 1 - Light Green */}
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-emerald-500/40 hover:border-emerald-400 transition-all hover:scale-[1.02] shadow-3d-green/20">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs text-emerald-200">{active.stat1.label}</span>
-              </div>
-              <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
-                {active.stat1.value}
-              </p>
-            </div>
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-red-500/40 hover:border-red-400 transition-all hover:scale-[1.02] shadow-3d-red/20">
+                  <div className="flex items-center gap-2">
+                    <Award className="w-4 h-4 text-red-400" />
+                    <span className="text-xs text-red-200">{active.stat2.label}</span>
+                  </div>
+                  <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
+                    {active.stat2.value}
+                  </p>
+                </div>
 
-            {/* Stat 2 - Crimson Red */}
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-red-500/40 hover:border-red-400 transition-all hover:scale-[1.02] shadow-3d-red/20">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-red-400" />
-                <span className="text-xs text-red-200">{active.stat2.label}</span>
+                <div className="hidden sm:block p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-sky-500/40 hover:border-sky-400 transition-all hover:scale-[1.02] shadow-3d-blue/20">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-sky-400 animate-pulse" />
+                    <span className="text-xs text-sky-200">Campus AI Assistant</span>
+                  </div>
+                  <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
+                    24/7 Connected
+                  </p>
+                </div>
               </div>
-              <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
-                {active.stat2.value}
-              </p>
-            </div>
-
-            {/* Stat 3 - Light Blue */}
-            <div className="hidden sm:block p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-sky-500/40 hover:border-sky-400 transition-all hover:scale-[1.02] shadow-3d-blue/20">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-sky-400 animate-pulse" />
-                <span className="text-xs text-sky-200">Campus AI Assistant</span>
-              </div>
-              <p className="text-xl sm:text-2xl font-extrabold mt-1 text-white tracking-tight">
-                24/7 Connected
-              </p>
-            </div>
-          </div>
+            </>
+          )}
         </div>
 
         {/* Carousel Navigation Arrows */}
