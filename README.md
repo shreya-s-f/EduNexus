@@ -18,14 +18,14 @@ EduNexus is a modern, production-quality, full-stack smart college campus inform
 ## 🏛️ Key Features & Modules
 
 ### 1. 🌟 Public Experience & Hero Carousel
-* **Hero Carousel:** High-impact hero carousel with slide transitions, floating metric cards (98.4% Placement Rate, ₹48 LPA Highest Package, 50+ Global Labs), category tags, and quick-action shortcuts.
+* **Hero Carousel & 93-Acre Campus Telemetry:** First photo slide integrates the full Basaveshwar Engineering College Bagalkot showcase directly on `/college-campus.jpg` — featuring the 93-Acre Vidyagiri Hillock Campus badge, GPS coordinates (`16.1853° N, 75.6968° E • Elevation 533m MSL`), NAAC 'A' Grade (2024–2029) certification, B.V.V. Sangha heritage summary, instant navigation to the Karnataka state map, and a 4-card telemetry HUD (93 Lush Acres, Autonomous Since 2007 VTU Perm., 10 Recognized Research Centers, World Bank TEQIP I, II, III).
+* **Zero Left & Right Gaps (100% Edge-to-Edge Fluidity):** Eliminated restrictive container insets and margins across the entire platform — from all public pages to all Student, Faculty, HOD, Placement, Alumni, and Admin portals.
 * **Campus Statistics:** Live statistics counters (12,480+ Students, 640+ Faculty, 6 Engineering Departments, 150+ Recruiters, 40+ Clubs).
 * **Department Showcases:** In-depth pages for ISE, CSE, ECE, ME, CV, and EEE with curriculum, research laboratories, HOD profiles, and program objectives.
 * **Facilities & Amenities:** Digital library, residential hostels, 18-route campus transport fleet, Olympic sports arena, and 24/7 health center.
 * **Campus Gallery:** Filterable visual archives across campus architecture, hackathons, concerts, and graduation.
 * **Campus Emergency SOS Beacon:** High-visibility pulsing radar beacon with `Siren` icon and quick-dial helplines (Medical 108, Campus Control Room +91 8354 234060, Anti-Ragging 1800-180-5522).
 * **Dual-State Theme Slider:** Sleek capsule toggle with `SunMedium` and `MoonStar` icons supporting White & Pure OLED Black (`#000000`) modes.
-* **100% Full-Width Layout:** Spanning the complete browser viewport with genuine Basaveshwar Engineering College Bagalkot photography (`college-campus.jpg`).
 
 ### 2. 🔐 Authentication & Role-Based Access Control (RBAC)
 * JWT Bearer token authentication with bcrypt password hashing.
