@@ -22,31 +22,31 @@ export const StudentAttendancePage: React.FC = () => {
     studentUsn: '1EN21IS045',
     overall: {
       percentage: 87.5,
-      totalAttended: 213,
-      totalHeld: 243,
+      totalAttended: 246,
+      totalHeld: 287,
       status: 'Eligible for SEE Examinations',
     },
     criticalSubjectsCount: 1,
-    warningMessage: 'Warning: Your attendance in Automata Theory & Computability (21IS55) is 68.4%, below the mandatory 75% autonomous threshold. Attend next 6 consecutive lectures to reach 75%.',
+    warningMessage: 'Warning: Your attendance in Cryptography & Network Security (21IS64) is 68.4%, below the mandatory 75% autonomous threshold. Attend next 6 consecutive lectures to reach 75%.',
     subjects: [
       {
-        code: '21IS51',
-        name: 'Database Management Systems',
+        code: '21IS61',
+        name: 'Software Architecture & Design Patterns',
         attended: 42,
         total: 48,
         percentage: 87.5,
-        faculty: 'Dr. K. S. Venkatesh',
+        faculty: 'Dr. S. M. Patil',
         isWarning: false,
         classesNeededFor75: 0,
         classesCanBunk: 8,
         status: 'Good',
       },
       {
-        code: '21IS52',
-        name: 'Operating Systems & Systems Programming',
+        code: '21IS62',
+        name: 'Full Stack & Cloud Native Web Systems',
         attended: 44,
         total: 48,
-        percentage: 91.6,
+        percentage: 91.7,
         faculty: 'Prof. Ananya Rao',
         isWarning: false,
         classesNeededFor75: 0,
@@ -54,11 +54,11 @@ export const StudentAttendancePage: React.FC = () => {
         status: 'Good',
       },
       {
-        code: '21IS53',
-        name: 'Artificial Intelligence & Machine Learning',
+        code: '21IS63',
+        name: 'AI & Deep Learning Applications',
         attended: 39,
         total: 45,
-        percentage: 86.6,
+        percentage: 86.7,
         faculty: 'Dr. B. N. Radhika',
         isWarning: false,
         classesNeededFor75: 0,
@@ -66,39 +66,63 @@ export const StudentAttendancePage: React.FC = () => {
         status: 'Good',
       },
       {
-        code: '21IS54',
-        name: 'Computer Networks & Security',
-        attended: 40,
-        total: 48,
-        percentage: 83.3,
-        faculty: 'Dr. R. Ramanathan',
-        isWarning: false,
-        classesNeededFor75: 0,
-        classesCanBunk: 5,
-        status: 'Good',
-      },
-      {
-        code: '21IS55',
-        name: 'Automata Theory & Computability',
+        code: '21IS64',
+        name: 'Cryptography & Network Security',
         attended: 26,
         total: 38,
         percentage: 68.4,
-        faculty: 'Prof. S. M. Patil',
+        faculty: 'Dr. R. Ramanathan',
         isWarning: true,
         classesNeededFor75: 6,
         classesCanBunk: 0,
         status: 'Warning',
       },
       {
-        code: '21ISL56',
-        name: 'DBMS & Network Laboratory',
-        attended: 22,
-        total: 24,
-        percentage: 91.7,
+        code: '21IS65',
+        name: 'Big Data & Distributed Analytics',
+        attended: 40,
+        total: 48,
+        percentage: 83.3,
         faculty: 'Dr. K. S. Venkatesh',
         isWarning: false,
         classesNeededFor75: 0,
+        classesCanBunk: 5,
+        status: 'Good',
+      },
+      {
+        code: '21ISL66',
+        name: 'Cloud & DevOps Laboratory',
+        attended: 22,
+        total: 24,
+        percentage: 91.7,
+        faculty: 'Prof. Ananya Rao',
+        isWarning: false,
+        classesNeededFor75: 0,
         classesCanBunk: 4,
+        status: 'Good',
+      },
+      {
+        code: '21ISL67',
+        name: 'Deep Learning Modeling Lab',
+        attended: 21,
+        total: 24,
+        percentage: 87.5,
+        faculty: 'Dr. B. N. Radhika',
+        isWarning: false,
+        classesNeededFor75: 0,
+        classesCanBunk: 3,
+        status: 'Good',
+      },
+      {
+        code: '21ISMP68',
+        name: 'Mini Project Phase-II & Seminar',
+        attended: 12,
+        total: 12,
+        percentage: 100,
+        faculty: 'Dr. S. M. Patil',
+        isWarning: false,
+        classesNeededFor75: 0,
+        classesCanBunk: 3,
         status: 'Good',
       },
     ],
@@ -110,14 +134,15 @@ export const StudentAttendancePage: React.FC = () => {
         const res = await api.get('/attendance/summary');
         if (res.data?.data?.subjects?.length) {
           setSummary(res.data.data);
-          setSelectedSubject(res.data.data.subjects[4] || res.data.data.subjects[0]);
+          const warnSub = res.data.data.subjects.find((s: any) => s.isWarning) || res.data.data.subjects[0];
+          setSelectedSubject(warnSub);
         } else {
           setSummary(fallbackSummary);
-          setSelectedSubject(fallbackSummary.subjects[4]);
+          setSelectedSubject(fallbackSummary.subjects[3]);
         }
       } catch (err) {
         setSummary(fallbackSummary);
-        setSelectedSubject(fallbackSummary.subjects[4]);
+        setSelectedSubject(fallbackSummary.subjects[3]);
       } finally {
         setLoading(false);
       }

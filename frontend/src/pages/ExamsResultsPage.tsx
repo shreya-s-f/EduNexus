@@ -12,7 +12,7 @@ export const ExamsResultsPage: React.FC = () => {
   const [exams, setExams] = useState<any[]>([]);
   const [resultData, setResultData] = useState<any>(null);
   const [showReevalModal, setShowReevalModal] = useState(false);
-  const [reevalSubject, setReevalSubject] = useState('21IS55 - Automata Theory & Computability');
+  const [reevalSubject, setReevalSubject] = useState('21IS64 - Cryptography & Network Security');
 
   const fallbackResultData = {
     sgpa: 8.85,
@@ -89,13 +89,13 @@ export const ExamsResultsPage: React.FC = () => {
       title: 'Continuous Internal Evaluation (CIE-II) - March 2026',
       startDate: '16 Mar 2026',
       endDate: '21 Mar 2026',
-      type: 'Autonomous CIE',
+      type: 'Autonomous CIE (6th Sem ISE)',
       timetable: [
-        { subjectCode: '21IS51', subjectName: 'Database Management Systems', date: '16 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-201' },
-        { subjectCode: '21IS52', subjectName: 'Operating Systems & System Programming', date: '17 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-201' },
-        { subjectCode: '21IS53', subjectName: 'Artificial Intelligence & Machine Learning', date: '18 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-201' },
-        { subjectCode: '21IS54', subjectName: 'Computer Networks & Security', date: '19 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-201' },
-        { subjectCode: '21IS55', subjectName: 'Automata Theory & Computability', date: '20 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-201' },
+        { subjectCode: '21IS61', subjectName: 'Software Architecture & Design Patterns', date: '16 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-204' },
+        { subjectCode: '21IS62', subjectName: 'Full Stack & Cloud Native Web Systems', date: '17 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-204' },
+        { subjectCode: '21IS63', subjectName: 'AI & Deep Learning Applications', date: '18 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-204' },
+        { subjectCode: '21IS64', subjectName: 'Cryptography & Network Security', date: '19 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-204' },
+        { subjectCode: '21IS65', subjectName: 'Big Data & Distributed Analytics', date: '20 Mar 2026', time: '10:00 AM - 11:30 AM', roomNumber: 'LH-204' },
       ],
     },
     {
@@ -103,10 +103,11 @@ export const ExamsResultsPage: React.FC = () => {
       title: 'Semester End Examination (SEE) Practical & Viva',
       startDate: '02 May 2026',
       endDate: '08 May 2026',
-      type: 'Laboratory SEE',
+      type: 'Laboratory SEE (6th Sem ISE)',
       timetable: [
-        { subjectCode: '21ISL56', subjectName: 'DBMS & Network Laboratory Practical', date: '04 May 2026', time: '09:00 AM - 12:00 PM', roomNumber: 'Lab-3' },
-        { subjectCode: '21ISL57', subjectName: 'AI & Data Science Modeling Lab Practical', date: '06 May 2026', time: '02:00 PM - 05:00 PM', roomNumber: 'Lab-2' },
+        { subjectCode: '21ISL66', subjectName: 'Cloud & DevOps Laboratory Practical', date: '04 May 2026', time: '09:00 AM - 12:00 PM', roomNumber: 'Lab-4' },
+        { subjectCode: '21ISL67', subjectName: 'Deep Learning Modeling Lab Practical', date: '06 May 2026', time: '02:00 PM - 05:00 PM', roomNumber: 'Lab-3' },
+        { subjectCode: '21ISMP68', subjectName: 'Mini Project Phase-II & Seminar Evaluation', date: '08 May 2026', time: '09:30 AM - 01:00 PM', roomNumber: 'Seminar Hall 2' },
       ],
     },
   ];
