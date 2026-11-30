@@ -26,6 +26,7 @@ import { ExamsResultsPage } from './pages/ExamsResultsPage';
 import { ScholarshipsPage } from './pages/ScholarshipsPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { ComplaintsPage } from './pages/ComplaintsPage';
+import { AssignmentsPage } from './pages/AssignmentsPage';
 
 // Dashboards
 import { StudentDashboard } from './pages/student/StudentDashboard';
@@ -60,6 +61,7 @@ export const App: React.FC = () => {
         <Route path="/timetable" element={<TimetablePage />} />
         <Route path="/exams" element={<ExamsResultsPage />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/assignments" element={<AssignmentsPage />} />
         <Route path="/complaints" element={<ComplaintsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
@@ -75,6 +77,7 @@ export const App: React.FC = () => {
                 <Route path="dashboard" element={<StudentDashboard />} />
                 <Route path="profile" element={<StudentProfile />} />
                 <Route path="attendance" element={<StudentAttendancePage />} />
+                <Route path="assignments" element={<AssignmentsPage />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>
