@@ -20,6 +20,8 @@ import { CampusLocation } from '../models/CampusLocation';
 import { Complaint } from '../models/Complaint';
 import { Alumni } from '../models/Alumni';
 import { FAQ } from '../models/FAQ';
+import { Assignment } from '../models/Assignment';
+import { Submission } from '../models/Submission';
 
 export const seedDatabase = async () => {
   console.log('[Seed] Preparing database seeding with demo accounts and data...');
@@ -45,6 +47,8 @@ export const seedDatabase = async () => {
     memoryStore.complaints = data.complaints;
     memoryStore.alumni = data.alumni;
     memoryStore.faqs = data.faqs;
+    memoryStore.assignments = data.assignments || [];
+    memoryStore.submissions = data.submissions || [];
     console.log('[Seed] In-memory store successfully initialized with 6 demo accounts and campus modules.');
     return;
   }
@@ -69,6 +73,8 @@ export const seedDatabase = async () => {
     await Complaint.deleteMany({});
     await Alumni.deleteMany({});
     await FAQ.deleteMany({});
+    await Assignment.deleteMany({});
+    await Submission.deleteMany({});
 
     await User.insertMany(data.users);
     await Department.insertMany(data.departments);
@@ -88,6 +94,8 @@ export const seedDatabase = async () => {
     await Complaint.insertMany(data.complaints);
     await Alumni.insertMany(data.alumni);
     await FAQ.insertMany(data.faqs);
+    if (data.assignments?.length) await Assignment.insertMany(data.assignments);
+    if (data.submissions?.length) await Submission.insertMany(data.submissions);
 
     console.log('[Seed] MongoDB database successfully seeded with EduNexus production dataset!');
   } catch (error: any) {
