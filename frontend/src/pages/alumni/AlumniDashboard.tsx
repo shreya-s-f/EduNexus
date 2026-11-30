@@ -136,7 +136,7 @@ export const AlumniDashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full space-y-6">
       {/* Alumni Welcome Hero Banner */}
       <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white shadow-xl border border-sky-500/20">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
