@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import api from '../../services/api';
 import { Card } from '../../components/common/Card';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -24,8 +26,19 @@ import { useNotification } from '../../contexts/NotificationContext';
 export const AlumniDashboard: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useNotification();
+  const location = useLocation();
 
-  const [activeTab, setActiveTab] = useState<'mentorship' | 'jobs' | 'events' | 'giving'>('mentorship');
+  const getTabFromPath = (): 'mentorship' | 'jobs' | 'events' | 'giving' => {
+    if (location.pathname.includes('/referrals')) return 'jobs';
+    return 'mentorship';
+  };
+
+  const [activeTab, setActiveTab] = useState<'mentorship' | 'jobs' | 'events' | 'giving'>(getTabFromPath());
+
+  useEffect(() => {
+    if (location.pathname.includes('/referrals')) setActiveTab('jobs');
+    else if (location.pathname.includes('/mentorship')) setActiveTab('mentorship');
+  }, [location.pathname]);
 
   // Mentorship requests state
   const [mentorshipRequests, setMentorshipRequests] = useState([
@@ -100,34 +113,59 @@ export const AlumniDashboard: React.FC = () => {
   const [newJobCompany, setNewJobCompany] = useState('');
   const [newJobLocation, setNewJobLocation] = useState('');
 
-  const handleAcceptRequest = (id: number, studentName: string) => {
+  useEffect(() => {
+    Promise.all([
+      api.get('/alumni/mentorship').catch(() => null),
+      api.get('/alumni/referrals').catch(() => null),
+    ]).then(([mRes, rRes]) => {
+      if (mRes?.data?.data?.length) setMentorshipRequests(mRes.data.data);
+      if (rRes?.data?.data?.length) setReferralJobs(rRes.data.data);
+    });
+  }, []);
+
+  const handleAcceptRequest = async (id: number, studentName: string) => {
+    try {
+      await api.patch(`/alumni/mentorship/${id}`, { status: 'Accepted' });
+    } catch {}
     setMentorshipRequests((prev) =>
       prev.map((req) => (req.id === id ? { ...req, status: 'Accepted' } : req))
     );
     addToast('success', 'Mentorship Accepted', `Meeting link sent to ${studentName}`);
   };
 
-  const handleDeclineRequest = (id: number) => {
+  const handleDeclineRequest = async (id: number) => {
+    try {
+      await api.patch(`/alumni/mentorship/${id}`, { status: 'Declined' });
+    } catch {}
     setMentorshipRequests((prev) => prev.filter((req) => req.id !== id));
     addToast('info', 'Request Declined', 'Mentorship inquiry removed.');
   };
 
-  const handleCreateReferral = (e: React.FormEvent) => {
+  const handleCreateReferral = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newJobTitle || !newJobCompany) {
       addToast('error', 'Incomplete Details', 'Please provide job role and company name.');
       return;
     }
-    const created = {
-      id: Date.now(),
-      title: newJobTitle,
-      company: newJobCompany,
-      location: newJobLocation || 'Bengaluru, India',
-      batchEligible: '2025, 2026 Graduating Batches',
-      deadline: '31 Dec 2026',
-      applicantsCount: 0,
-    };
-    setReferralJobs([created, ...referralJobs]);
+    try {
+      const res = await api.post('/alumni/referrals', {
+        title: newJobTitle,
+        company: newJobCompany,
+        location: newJobLocation || 'Bengaluru, India',
+      });
+      setReferralJobs([res.data.data, ...referralJobs]);
+    } catch {
+      const created = {
+        id: Date.now(),
+        title: newJobTitle,
+        company: newJobCompany,
+        location: newJobLocation || 'Bengaluru, India',
+        batchEligible: '2025, 2026 Graduating Batches',
+        deadline: '31 Dec 2026',
+        applicantsCount: 0,
+      };
+      setReferralJobs([created, ...referralJobs]);
+    }
     setShowPostJobModal(false);
     setNewJobTitle('');
     setNewJobCompany('');
@@ -138,17 +176,17 @@ export const AlumniDashboard: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* Alumni Welcome Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white shadow-xl border border-sky-500/20">
+      <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-pink-400 via-pink-500 to-zinc-950 text-white shadow-3d-pink border border-pink-200/35">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>BEC Alumni Association (BECAA) • Class of 2018</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Welcome Back, {user?.name || 'Priyanka Sundaram'}!
             </h1>
-            <p className="text-slate-300 text-sm max-w-2xl leading-relaxed">
+            <p className="text-pink-50/95 text-sm max-w-2xl leading-relaxed">
               Senior Staff Software Engineer @ Google • B.E. Information Science & Engineering.
               Thank you for mentoring current students and empowering the next generation of engineers.
             </p>
@@ -157,15 +195,16 @@ export const AlumniDashboard: React.FC = () => {
             <Button
               size="sm"
               variant="secondary"
-              className="bg-white/10 hover:bg-white/20 text-white border-white/20"
+              className="bg-white/15 hover:bg-white/25 text-white border-white/30"
               onClick={() => setActiveTab('giving')}
             >
-              <HeartHandshake className="w-4 h-4 mr-1.5 text-rose-400" />
+              <HeartHandshake className="w-4 h-4 mr-1.5 text-pink-200" />
               Contribute to Fund
             </Button>
             <Button
               size="sm"
-              className="bg-sky-500 hover:bg-sky-600 text-white font-bold"
+              variant="pink"
+              className="font-bold"
               onClick={() => setShowPostJobModal(true)}
             >
               <Plus className="w-4 h-4 mr-1.5" />
