@@ -25,12 +25,12 @@ import { ThreeDCube } from '../components/3d/ThreeDCube';
 
 export const HomePage: React.FC = () => {
   const stats = [
-    { label: 'Estd. Year', value: '1963', icon: Calendar, color: 'text-red-500', glow: 'red' as const },
-    { label: 'Lush Green Campus', value: '93 Acres', icon: Building2, color: 'text-sky-400', glow: 'blue' as const },
-    { label: 'Academic Programs', value: '10 Branches', icon: GraduationCap, color: 'text-emerald-400', glow: 'green' as const },
-    { label: 'Recruitment Partners', value: '150+', icon: Briefcase, color: 'text-red-500', glow: 'red' as const },
-    { label: 'NAAC Accreditation', value: "'A' Grade", icon: Award, color: 'text-sky-400', glow: 'blue' as const },
-    { label: 'Annual Campus Events', value: '200+', icon: Trophy, color: 'text-emerald-400', glow: 'green' as const },
+    { label: 'Estd. Year', value: '1963', icon: Calendar, color: 'text-pink-500', glow: 'pink' as const },
+    { label: 'Lush Green Campus', value: '93 Acres', icon: Building2, color: 'text-pink-400', glow: 'pink' as const },
+    { label: 'Academic Programs', value: '10 Branches', icon: GraduationCap, color: 'text-zinc-900 dark:text-pink-300', glow: 'pink' as const },
+    { label: 'Recruitment Partners', value: '150+', icon: Briefcase, color: 'text-pink-500', glow: 'pink' as const },
+    { label: 'NAAC Accreditation', value: "'A' Grade", icon: Award, color: 'text-pink-400', glow: 'pink' as const },
+    { label: 'Annual Campus Events', value: '200+', icon: Trophy, color: 'text-zinc-900 dark:text-pink-300', glow: 'pink' as const },
   ];
 
   const departments = [
@@ -190,8 +190,8 @@ export const HomePage: React.FC = () => {
       <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs font-bold text-red-600 dark:text-red-400">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-red-500" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50/90 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-400/30 text-xs font-bold text-pink-600 dark:text-pink-300">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse text-pink-500 dark:text-pink-300" />
               <span>B.V.V. Sangha’s Basaveshwar Engineering College • Bagalkote</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
@@ -223,7 +223,7 @@ export const HomePage: React.FC = () => {
                 <Button variant="primary">Learn More About BEC</Button>
               </Link>
               <Link to="/campus-map">
-                <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+                <Button variant="outline" className="border-pink-400 text-pink-600 dark:text-pink-300 hover:bg-pink-50 dark:hover:bg-pink-950/40">
                   📍 Karnataka Campus Map
                 </Button>
               </Link>
@@ -259,37 +259,37 @@ export const HomePage: React.FC = () => {
 
       {/* 4. Interactive 3D Hologram Cube & Innovation Showcase */}
       <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-black border border-zinc-800 p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl w-full">
-          {/* Neon Glow Orbs in background */}
-          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-red-600/20 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sky-600/20 blur-3xl pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-black/95 border border-pink-400/30 p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl w-full backdrop-blur-xl">
+          {/* Neon Light-Pink Glow Orbs in background */}
+          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-pink-400/25 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-pink-300/20 blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 w-full">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-300">
-                <Box className="w-3.5 h-3.5 text-sky-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-300/40 text-xs font-bold text-pink-200">
+                <Box className="w-3.5 h-3.5 text-pink-300" />
                 <span>BEC Campus Technology Architecture</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                 Immersive 3D Spatial Campus Experience.
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-justify-clean">
+              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed text-justify-clean">
                 EduNexus integrates modern spatial computing patterns with GPU-accelerated 3D shaders,
                 interactive perspective projection, and live campus data streaming. Explore BEC Bagalkote
                 laboratories, hostel complexes, and placement drives in real-time.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-4">
-                <div className="p-3 rounded-xl bg-white/5 border border-red-500/30">
-                  <span className="text-xs text-red-400 font-bold block">Red Facet</span>
+                <div className="p-3 rounded-xl bg-white/5 border border-pink-400/35 backdrop-blur-md">
+                  <span className="text-xs text-pink-300 font-bold block">Light Pink</span>
                   <p className="text-sm font-extrabold text-white">Academics</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white/5 border border-sky-500/30">
-                  <span className="text-xs text-sky-400 font-bold block">Blue Facet</span>
-                  <p className="text-sm font-extrabold text-white">AI Innovation</p>
+                <div className="p-3 rounded-xl bg-white/10 border border-white/25 backdrop-blur-md">
+                  <span className="text-xs text-white font-bold block">Pure White</span>
+                  <p className="text-sm font-extrabold text-pink-200">AI Innovation</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white/5 border border-emerald-500/30">
-                  <span className="text-xs text-emerald-400 font-bold block">Green Facet</span>
+                <div className="p-3 rounded-xl bg-zinc-950/90 border border-pink-300/30 backdrop-blur-md">
+                  <span className="text-xs text-pink-400 font-bold block">Obsidian Black</span>
                   <p className="text-sm font-extrabold text-white">Placements</p>
                 </div>
               </div>
@@ -341,7 +341,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
                 <Link to={`/departments/${dept.code}`}>
-                  <Button variant="ghost" size="sm" className="w-full justify-between text-red-600 dark:text-sky-400 hover:text-red-700">
+                  <Button variant="ghost" size="sm" className="w-full justify-between text-pink-600 dark:text-pink-300 hover:text-red-700">
                     <span>Explore Curriculum</span>
                     <ArrowRight className="w-4 h-4" />
                   </Button>
@@ -422,7 +422,7 @@ export const HomePage: React.FC = () => {
                   <img
                     src={t.avatar}
                     alt={t.name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-red-500 shadow-3d-red"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-red-500 shadow-3d-pink"
                   />
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{t.name}</h4>
@@ -437,7 +437,7 @@ export const HomePage: React.FC = () => {
 
       {/* 8. Call To Action Section - 100% Width */}
       <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="w-full rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-8 sm:p-14 text-white text-center shadow-3d-red relative overflow-hidden border border-white/20">
+        <div className="w-full rounded-3xl bg-gradient-to-r from-pink-400 via-pink-500 to-black p-8 sm:p-14 text-white text-center shadow-3d-pink relative overflow-hidden border border-pink-200/30">
           <div className="max-w-3xl mx-auto space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               Ready to Experience EduNexus at BEC Bagalkote?

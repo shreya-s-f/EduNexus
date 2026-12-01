@@ -118,7 +118,7 @@ export const HeroCarousel: React.FC = () => {
       {/* Official Government Aided Autonomous Banner & CET Codes - Edge-to-Edge */}
       <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 bg-slate-100/90 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between text-xs text-slate-700 dark:text-zinc-300 gap-2">
         <div className="flex items-center gap-2 font-medium">
-          <span className="font-bold text-red-600 dark:text-red-400">B.V.V. Sangha's BEC Bagalkote</span>
+          <span className="font-bold text-pink-600 dark:text-pink-300">B.V.V. Sangha's BEC Bagalkote</span>
           <span className="hidden md:inline">• Government Aided Autonomous College • Affiliated to VTU Belagavi</span>
           <span className="hidden lg:inline">• NAAC "A" Grade (2024–2029)</span>
         </div>
@@ -163,7 +163,7 @@ export const HeroCarousel: React.FC = () => {
             <>
               {/* Top Badges */}
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-3d-red">
+                <span className="px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-3d-pink">
                   93-Acre Vidyagiri Hillock Campus
                 </span>
                 <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-semibold text-sky-300 flex items-center gap-1.5 shadow-sm">
@@ -189,7 +189,7 @@ export const HeroCarousel: React.FC = () => {
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-3">
                   <Link to="/campus-map">
-                    <Button size="lg" variant="primary" className="shadow-3d-red font-bold">
+                    <Button size="lg" variant="primary" className="shadow-3d-pink font-bold">
                       📍 Interactive Campus & Karnataka Map
                     </Button>
                   </Link>
@@ -239,11 +239,11 @@ export const HeroCarousel: React.FC = () => {
             <>
               {/* Top Pills with Red & Light Blue accents */}
               <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-sky-400/50 text-xs font-semibold tracking-wide text-sky-300 uppercase shadow-glow-blue">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-sky-400/50 text-xs font-semibold tracking-wide text-sky-300 uppercase shadow-glow-pink">
                   <Sparkles className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
                   <span>{active.tag}</span>
                 </div>
-                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 backdrop-blur-md border border-red-500/50 text-xs font-medium text-red-200 shadow-glow-red">
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 backdrop-blur-md border border-red-500/50 text-xs font-medium text-red-200 shadow-glow-pink">
                   <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
                   <span>BEC EduNexus Connected Campus</span>
                 </div>
@@ -265,7 +265,7 @@ export const HeroCarousel: React.FC = () => {
                 {/* CTAs with 3D Depth */}
                 <div className="flex flex-wrap items-center gap-4 pt-4">
                   <Link to={active.actionLink}>
-                    <Button size="lg" variant="primary" className="shadow-3d-red group">
+                    <Button size="lg" variant="primary" className="shadow-3d-pink group">
                       <span>{active.actionText}</span>
                       <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
@@ -274,7 +274,7 @@ export const HeroCarousel: React.FC = () => {
                     <Button
                       size="lg"
                       variant="outline"
-                      className="bg-black/40 hover:bg-black/60 border-sky-400/50 text-white backdrop-blur-md hover:border-sky-300 shadow-3d-blue/20"
+                      className="bg-black/40 hover:bg-black/60 border-sky-400/50 text-white backdrop-blur-md hover:border-sky-300 shadow-3d-pink/20"
                     >
                       Student Portal Login
                     </Button>
@@ -302,7 +302,7 @@ export const HeroCarousel: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-red-500/40 hover:border-red-400 transition-all hover:scale-[1.02] shadow-3d-red/20">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-red-500/40 hover:border-red-400 transition-all hover:scale-[1.02] shadow-3d-pink/20">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-red-400" />
                     <span className="text-xs text-red-200">{active.stat2.label}</span>
@@ -312,7 +312,7 @@ export const HeroCarousel: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="hidden sm:block p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-sky-500/40 hover:border-sky-400 transition-all hover:scale-[1.02] shadow-3d-blue/20">
+                <div className="hidden sm:block p-3.5 sm:p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-sky-500/40 hover:border-sky-400 transition-all hover:scale-[1.02] shadow-3d-pink/20">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-sky-400 animate-pulse" />
                     <span className="text-xs text-sky-200">Campus AI Assistant</span>
@@ -352,7 +352,7 @@ export const HeroCarousel: React.FC = () => {
               onClick={() => setCurrentSlide(idx)}
               className={`h-2 rounded-full transition-all duration-300 ${
                 idx === currentSlide
-                  ? 'w-8 bg-red-500 shadow-glow-red'
+                  ? 'w-8 bg-red-500 shadow-glow-pink'
                   : 'w-2 bg-white/40 hover:bg-white/70'
               }`}
               aria-label={`Go to slide ${idx + 1}`}
@@ -370,7 +370,7 @@ export const HeroCarousel: React.FC = () => {
             to="/departments"
             className="p-4 flex items-center gap-3 transition-all h-full"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 flex items-center justify-center font-extrabold text-sm shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-red-200 dark:border-red-900/60 flex items-center justify-center font-extrabold text-sm shadow-sm">
               01
             </div>
             <div>
@@ -402,7 +402,7 @@ export const HeroCarousel: React.FC = () => {
             to="/campus-map"
             className="p-4 flex items-center gap-3 transition-all h-full"
           >
-            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-900/60 flex items-center justify-center font-extrabold text-sm shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/70 dark:bg-pink-950/30 text-pink-500 dark:text-pink-300 border border-sky-200 dark:border-sky-900/60 flex items-center justify-center font-extrabold text-sm shadow-sm">
               03
             </div>
             <div>
@@ -418,7 +418,7 @@ export const HeroCarousel: React.FC = () => {
             to="/ai-assistant"
             className="p-4 flex items-center gap-3 transition-all h-full"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shadow-3d-red">
+            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shadow-3d-pink">
               04
             </div>
             <div>
