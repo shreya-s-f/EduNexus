@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
@@ -19,9 +19,13 @@ import {
   ExternalLink,
   Layers,
   ChevronRight,
+  Plus,
 } from 'lucide-react';
 import { KarnatakaMap } from '../components/map/KarnatakaMap';
 import { CampusLocationItem } from '../types';
+import api from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
+import { useNotification } from '../contexts/NotificationContext';
 
 export const CampusMapPage: React.FC = () => {
   const [activeView, setActiveView] = useState<'campus' | 'state'>('campus');
@@ -227,7 +231,48 @@ export const CampusMapPage: React.FC = () => {
     },
   ];
 
+  const { user } = useAuth();
+  const { addToast } = useNotification();
+  const isAdmin = user?.role === 'ADMIN';
+  const [extraLocations, setExtraLocations] = useState<CampusLocationItem[]>([]);
+  const [showAddLocationModal, setShowAddLocationModal] = useState(false);
+  const [locForm, setLocForm] = useState({
+    name: '',
+    category: 'Academic blocks',
+    building: '',
+    floor: 'Ground Floor',
+    roomNumber: '',
+    description: '',
+    timing: '08:30 AM – 05:30 PM',
+  });
+
+  useEffect(() => {
+    api.get('/campus/locations').then((res) => {
+      if (res.data?.data?.length) setExtraLocations(res.data.data);
+    }).catch(() => {});
+  }, []);
+
+  const allLocations = [
+    ...extraLocations.filter((el) => !campusLocations.some((cl) => cl._id === el._id)),
+    ...campusLocations,
+  ];
+
   const [selectedLocation, setSelectedLocation] = useState<CampusLocationItem>(campusLocations[0]);
+
+  const handleAddLocation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!locForm.name.trim() || !locForm.building.trim()) return;
+    try {
+      const res = await api.post('/campus/locations', locForm);
+      setExtraLocations((prev) => [res.data.data, ...prev]);
+      setSelectedLocation(res.data.data);
+      setShowAddLocationModal(false);
+      setLocForm({ name: '', category: 'Academic blocks', building: '', floor: 'Ground Floor', roomNumber: '', description: '', timing: '08:30 AM – 05:30 PM' });
+      addToast('success', 'Location Added', `${locForm.name} pinned to campus directory.`);
+    } catch (err) {
+      addToast('error', 'Failed', 'Could not add campus location.');
+    }
+  };
 
   const categories = [
     'ALL',
@@ -240,7 +285,7 @@ export const CampusMapPage: React.FC = () => {
     'Medical center',
   ];
 
-  const filtered = campusLocations.filter((loc) => {
+  const filtered = allLocations.filter((loc) => {
     const matchesCategory =
       selectedCategory === 'ALL' ||
       loc.category.toLowerCase().includes(selectedCategory.toLowerCase());
@@ -288,13 +333,20 @@ export const CampusMapPage: React.FC = () => {
           onClick={() => setActiveView('state')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-black transition-all ${
             activeView === 'state'
-              ? 'bg-red-600 text-white shadow-md shadow-red-600/25 scale-105'
+              ? 'bg-pink-500 text-white shadow-md shadow-pink-500/25 scale-105'
               : 'bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800'
           }`}
         >
-          <Compass className="w-4 h-4 text-sky-400" />
+          <Compass className="w-4 h-4 text-pink-300" />
           <span>Karnataka State Map ➔ Bagalkot Location</span>
         </button>
+
+        {isAdmin && (
+          <Button size="sm" onClick={() => setShowAddLocationModal(true)} className="font-bold">
+            <Plus className="w-4 h-4 mr-1" />
+            Add Campus Pin
+          </Button>
+        )}
       </div>
 
       {/* View 1: Karnataka State Geographic Map */}
@@ -545,6 +597,89 @@ export const CampusMapPage: React.FC = () => {
                 </Button>
               </a>
             </Card>
+          </div>
+        </div>
+      )}
+
+      {/* Admin Add Campus Location Modal */}
+      {showAddLocationModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-zinc-950 border border-pink-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <h3 className="text-lg font-extrabold text-zinc-900 dark:text-white">Add Campus Location Pin</h3>
+            <form onSubmit={handleAddLocation} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold mb-1">Location Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={locForm.name}
+                  onChange={(e) => setLocForm({ ...locForm, name: e.target.value })}
+                  placeholder="e.g. BEC Robotics & Drone Center"
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Category</label>
+                  <select
+                    value={locForm.category}
+                    onChange={(e) => setLocForm({ ...locForm, category: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  >
+                    {categories.filter((c) => c !== 'ALL').map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Building *</label>
+                  <input
+                    type="text"
+                    required
+                    value={locForm.building}
+                    onChange={(e) => setLocForm({ ...locForm, building: e.target.value })}
+                    placeholder="e.g. Academic Block 4"
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Floor</label>
+                  <input
+                    type="text"
+                    value={locForm.floor}
+                    onChange={(e) => setLocForm({ ...locForm, floor: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Room / Lab No</label>
+                  <input
+                    type="text"
+                    value={locForm.roomNumber}
+                    onChange={(e) => setLocForm({ ...locForm, roomNumber: e.target.value })}
+                    placeholder="e.g. Lab 102"
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Description *</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={locForm.description}
+                  onChange={(e) => setLocForm({ ...locForm, description: e.target.value })}
+                  placeholder="Describe facilities & access info..."
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <Button variant="ghost" size="sm" type="button" onClick={() => setShowAddLocationModal(false)}>Cancel</Button>
+                <Button size="sm" type="submit">Add to Map</Button>
+              </div>
+            </form>
           </div>
         </div>
       )}

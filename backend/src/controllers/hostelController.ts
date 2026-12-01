@@ -107,3 +107,65 @@ export const applyHostelRoom = async (req: Request, res: Response) => {
     return sendError(res, 'Failed to apply for hostel room: ' + error.message, 500);
   }
 };
+
+export const createHostel = async (req: Request, res: Response) => {
+  try {
+    const { name, type = 'Boys', totalRooms = 60, wardenName = 'Prof. Warden', wardenPhone = '+91 8354 234150', annualFee = 68000 } = req.body;
+    if (!name) return sendError(res, 'Hostel name is required.', 400);
+
+    if (isUsingMemoryStore) {
+      const newHostel = {
+        _id: 'hst_' + Date.now(),
+        name,
+        type,
+        totalRooms: Number(totalRooms),
+        wardenName,
+        wardenPhone,
+        annualFee: Number(annualFee),
+        facilities: ['24/7 Wi-Fi', 'Solar Hot Water', 'Reading Hall', 'Mess'],
+      };
+      memoryStore.hostels.push(newHostel);
+      return sendSuccess(res, newHostel, 'Hostel block added successfully', 201);
+    }
+
+    const created = await Hostel.create({ name, type, totalRooms: Number(totalRooms), wardenName, wardenPhone, annualFee: Number(annualFee) });
+    return sendSuccess(res, created, 'Hostel block added successfully', 201);
+  } catch (error: any) {
+    return sendError(res, 'Failed to create hostel block: ' + error.message, 500);
+  }
+};
+
+export const createRoom = async (req: Request, res: Response) => {
+  try {
+    const { hostelName, roomNumber, floor = 1, capacity = 2 } = req.body;
+    if (!hostelName || !roomNumber) return sendError(res, 'Hostel name and room number are required.', 400);
+
+    if (isUsingMemoryStore) {
+      const newRoom = {
+        _id: 'rm_' + Date.now(),
+        hostelName,
+        roomNumber,
+        floor: Number(floor),
+        capacity: Number(capacity),
+        occupiedCount: 0,
+        occupants: [],
+        status: 'Available',
+      };
+      memoryStore.rooms.push(newRoom);
+      return sendSuccess(res, newRoom, 'Hostel room created successfully', 201);
+    }
+
+    const created = await Room.create({
+      hostelName,
+      roomNumber,
+      floor: Number(floor),
+      capacity: Number(capacity),
+      occupiedCount: 0,
+      occupants: [],
+      status: 'Available',
+    });
+    return sendSuccess(res, created, 'Hostel room created successfully', 201);
+  } catch (error: any) {
+    return sendError(res, 'Failed to create hostel room: ' + error.message, 500);
+  }
+};

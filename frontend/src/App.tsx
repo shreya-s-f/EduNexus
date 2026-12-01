@@ -54,6 +54,18 @@ const PortalAwareLayout: React.FC = () => {
   return <PublicLayout />;
 };
 
+const AdminAwareLayout: React.FC = () => {
+  const { user } = useAuth();
+  if (user?.role === 'ADMIN') {
+    return (
+      <DashboardLayout>
+        <Outlet />
+      </DashboardLayout>
+    );
+  }
+  return <PublicLayout />;
+};
+
 export const App: React.FC = () => {
   return (
     <Routes>
@@ -61,7 +73,6 @@ export const App: React.FC = () => {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/departments/:code" element={<DepartmentDetailPage />} />
         <Route path="/facilities" element={<FacilitiesPage />} />
         <Route path="/placements" element={<PlacementsPage />} />
@@ -69,11 +80,16 @@ export const App: React.FC = () => {
         <Route path="/clubs" element={<ClubsPage />} />
         <Route path="/gallery" element={<CampusGalleryPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/campus-map" element={<CampusMapPage />} />
         <Route path="/emergency" element={<EmergencyPage />} />
         <Route path="/scholarships" element={<ScholarshipsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      {/* Admin-Sidebar Aware Pages */}
+      <Route element={<AdminAwareLayout />}>
+        <Route path="/departments" element={<DepartmentsPage />} />
+        <Route path="/campus-map" element={<CampusMapPage />} />
       </Route>
 
       {/* Shared Portal Pages: renders inside DashboardLayout with sidebar when logged in, PublicLayout when guest */}

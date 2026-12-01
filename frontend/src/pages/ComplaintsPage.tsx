@@ -16,6 +16,13 @@ export const ComplaintsPage: React.FC = () => {
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('All');
 
+  // Admin resolution modal
+  const [resolvingTicket, setResolvingTicket] = useState<any | null>(null);
+  const [resolveStatus, setResolveStatus] = useState('Resolved');
+  const [resolveAssigned, setResolveAssigned] = useState('Campus Operations');
+  const [resolveNotes, setResolveNotes] = useState('');
+  const isAdmin = user?.role === 'ADMIN';
+
   // Form states
   const [category, setCategory] = useState('Wi-Fi');
   const [location, setLocation] = useState('Academic Block 1 - LH-201');
@@ -69,7 +76,7 @@ export const ComplaintsPage: React.FC = () => {
 
   const fetchComplaints = async () => {
     try {
-      const endpoint = user?.role === 'ADMIN' ? '/complaints' : '/complaints/my-complaints';
+      const endpoint = user?.role === 'ADMIN' ? '/admin/complaints' : '/complaints/my-complaints';
       const res = await api.get(endpoint);
       if (res.data?.data?.length > 0) {
         setComplaints(res.data.data);
@@ -78,6 +85,23 @@ export const ComplaintsPage: React.FC = () => {
       }
     } catch (err) {
       setComplaints(fallbackComplaints);
+    }
+  };
+
+  const handleAdminResolve = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resolvingTicket) return;
+    try {
+      await api.patch(`/admin/complaints/${resolvingTicket._id}`, {
+        status: resolveStatus,
+        assignedTo: resolveAssigned,
+        resolutionNotes: resolveNotes,
+      });
+      addToast('success', 'Ticket Updated', `Grievance #${resolvingTicket.ticketId} marked as ${resolveStatus}.`);
+      setResolvingTicket(null);
+      await fetchComplaints();
+    } catch (err) {
+      addToast('error', 'Update Failed', 'Could not update ticket.');
     }
   };
 
@@ -210,7 +234,24 @@ export const ComplaintsPage: React.FC = () => {
                     Priority: {c.priority}
                   </span>
                 </div>
-                <div>{getStatusBadge(c.status)}</div>
+                <div className="flex items-center gap-2">
+                  {getStatusBadge(c.status)}
+                  {isAdmin && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setResolvingTicket(c);
+                        setResolveStatus('Resolved');
+                        setResolveAssigned(c.assignedTo || 'Campus Operations');
+                        setResolveNotes(c.resolutionNotes || '');
+                      }}
+                      className="text-[11px] px-2.5 py-1 h-auto"
+                    >
+                      Update / Resolve
+                    </Button>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-2">
@@ -288,6 +329,52 @@ export const ComplaintsPage: React.FC = () => {
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="ghost" onClick={() => setIsSubmitModalOpen(false)}>Cancel</Button>
             <Button type="submit" isLoading={isSubmitting} className="bg-pink-500 hover:bg-pink-600 text-white">Lodge Grievance</Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Admin Resolve Modal */}
+      <Modal
+        isOpen={Boolean(resolvingTicket)}
+        onClose={() => setResolvingTicket(null)}
+        title={resolvingTicket ? `Resolve Ticket #${resolvingTicket.ticketId}` : 'Update Ticket'}
+      >
+        <form onSubmit={handleAdminResolve} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold mb-1">Ticket Status</label>
+            <select
+              value={resolveStatus}
+              onChange={(e) => setResolveStatus(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+            >
+              <option value="Submitted">Submitted</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Assigned Team</label>
+            <input
+              type="text"
+              value={resolveAssigned}
+              onChange={(e) => setResolveAssigned(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Resolution Notes</label>
+            <textarea
+              rows={3}
+              value={resolveNotes}
+              onChange={(e) => setResolveNotes(e.target.value)}
+              placeholder="Enter action taken..."
+              className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="ghost" type="button" onClick={() => setResolvingTicket(null)}>Cancel</Button>
+            <Button type="submit">Save Resolution</Button>
           </div>
         </form>
       </Modal>
