@@ -56,7 +56,7 @@ export const DepartmentDetailPage: React.FC = () => {
           </Button>
         </Link>
         <Link to="/campus-map">
-          <Button variant="outline" size="sm" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+          <Button variant="outline" size="sm" className="border-red-500 text-pink-600 dark:text-pink-300 hover:bg-red-50 dark:hover:bg-red-950/40">
             📍 Locate {department.code} on Campus Map
           </Button>
         </Link>

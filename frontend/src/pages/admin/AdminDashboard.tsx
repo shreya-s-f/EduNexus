@@ -153,7 +153,7 @@ export const AdminDashboard: React.FC = () => {
           </Button>
           <Button
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs"
             onClick={() => setShowAddUserModal(true)}
           >
             <UserPlus className="w-4 h-4 mr-1.5" />
@@ -381,7 +381,7 @@ export const AdminDashboard: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowAddUserModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-red-600 hover:bg-red-700 text-white font-bold">
+                <Button size="sm" type="submit" className="bg-pink-500 hover:bg-pink-600 text-white font-bold">
                   Create User
                 </Button>
               </div>

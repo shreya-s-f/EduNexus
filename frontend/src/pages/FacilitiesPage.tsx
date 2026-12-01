@@ -91,7 +91,7 @@ export const FacilitiesPage: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <Link to="/campus-map">
-            <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+            <Button variant="outline" className="border-red-500 text-pink-600 dark:text-pink-300 hover:bg-red-50 dark:hover:bg-red-950/40">
               📍 View All on Campus Map
             </Button>
           </Link>
@@ -112,7 +112,7 @@ export const FacilitiesPage: React.FC = () => {
                       {fac.badge}
                     </span>
                   </div>
-                  <div className="absolute top-3 right-3 p-2 rounded-lg bg-white/90 dark:bg-black/90 text-red-600 dark:text-sky-400 shadow-md">
+                  <div className="absolute top-3 right-3 p-2 rounded-lg bg-white/90 dark:bg-black/90 text-pink-600 dark:text-pink-300 shadow-md">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export const FacilitiesPage: React.FC = () => {
               </div>
               <div className="p-5 pt-0">
                 <Link to="/campus-map">
-                  <Button variant="ghost" size="sm" className="w-full justify-between text-xs text-red-600 dark:text-sky-400 hover:text-red-700">
+                  <Button variant="ghost" size="sm" className="w-full justify-between text-xs text-pink-600 dark:text-pink-300 hover:text-red-700">
                     <span>Find on Campus Plan</span>
                     <MapPin className="w-3.5 h-3.5" />
                   </Button>

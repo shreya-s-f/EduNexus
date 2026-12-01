@@ -23,7 +23,7 @@ export const AboutPage: React.FC = () => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Header Banner */}
       <div className="text-center w-full space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs font-bold text-red-600 dark:text-red-400">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50/80 dark:bg-pink-950/40 border border-red-200 dark:border-red-900/60 text-xs font-bold text-pink-600 dark:text-pink-300">
           <ShieldCheck className="w-4 h-4 text-red-500" />
           <span>B.V.V. Sangha's Heritage • Established 1963</span>
         </div>
@@ -53,7 +53,7 @@ export const AboutPage: React.FC = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end p-6 sm:p-10">
           <div className="text-white space-y-2 max-w-3xl">
-            <span className="px-3.5 py-1 rounded-full bg-red-600 text-xs font-bold uppercase shadow-3d-red inline-block">
+            <span className="px-3.5 py-1 rounded-full bg-red-600 text-xs font-bold uppercase shadow-3d-pink inline-block">
               S. Nijalingappa Vidyanagar, Bagalkote
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
@@ -71,7 +71,7 @@ export const AboutPage: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card3D glowColor="red" intensity={10}>
           <div className="p-6 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
+            <div className="w-12 h-12 rounded-2xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-red-200 dark:border-red-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
               <Calendar className="w-6 h-6" />
             </div>
             <h3 className="text-3xl font-black text-slate-900 dark:text-white">1963</h3>
@@ -81,7 +81,7 @@ export const AboutPage: React.FC = () => {
 
         <Card3D glowColor="blue" intensity={10}>
           <div className="p-6 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full">
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
+            <div className="w-12 h-12 rounded-2xl bg-pink-50/70 dark:bg-pink-950/30 text-pink-500 dark:text-pink-300 border border-sky-200 dark:border-sky-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
               <Building2 className="w-6 h-6" />
             </div>
             <h3 className="text-3xl font-black text-slate-900 dark:text-white">93 Acres</h3>
@@ -101,7 +101,7 @@ export const AboutPage: React.FC = () => {
 
         <Card3D glowColor="red" intensity={10}>
           <div className="p-6 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
+            <div className="w-12 h-12 rounded-2xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-red-200 dark:border-red-900/60 flex items-center justify-center mx-auto mb-3 font-bold">
               <Globe className="w-6 h-6" />
             </div>
             <h3 className="text-3xl font-black text-slate-900 dark:text-white">TEQIP</h3>
@@ -155,7 +155,7 @@ export const AboutPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <Card3D glowColor="red" intensity={8}>
           <div className="p-8 space-y-4 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-red-200 dark:border-red-900/60 flex items-center justify-center">
               <Target className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Our Vision</h3>

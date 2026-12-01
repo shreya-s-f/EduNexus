@@ -182,7 +182,7 @@ export const AlumniDashboard: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
               Global Alumni
             </span>
-            <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
+            <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-pink-500 dark:text-pink-300">
               <Globe className="w-5 h-5" />
             </div>
           </div>
@@ -212,7 +212,7 @@ export const AlumniDashboard: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
               Referrals Shared
             </span>
-            <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+            <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-pink-600 dark:text-pink-300">
               <Briefcase className="w-5 h-5" />
             </div>
           </div>
@@ -321,7 +321,7 @@ export const AlumniDashboard: React.FC = () => {
                         {req.branch} • {req.semester}
                       </p>
                       <p className="text-xs font-semibold text-slate-700 dark:text-zinc-200 pt-1">
-                        Topic: <span className="text-sky-600 dark:text-sky-400">"{req.topic}"</span>
+                        Topic: <span className="text-pink-500 dark:text-pink-300">"{req.topic}"</span>
                       </p>
                       <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-zinc-400 pt-1">
                         <span className="flex items-center gap-1">
@@ -399,7 +399,7 @@ export const AlumniDashboard: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <span className="text-sm font-extrabold text-sky-600 dark:text-sky-400">
+                      <span className="text-sm font-extrabold text-pink-500 dark:text-pink-300">
                         {job.applicantsCount}
                       </span>
                       <p className="text-[10px] text-slate-500 dark:text-zinc-400">Resumes Submitted</p>
@@ -436,7 +436,7 @@ export const AlumniDashboard: React.FC = () => {
               <p>🎟️ Registration: Open for all batches (1963 - 2025)</p>
             </div>
             <Button
-              className="w-full bg-red-600 hover:bg-red-700 text-white"
+              className="w-full bg-pink-500 hover:bg-pink-600 text-white"
               onClick={() => addToast('success', 'RSVP Confirmed', 'You are registered for Sammelana 2026!')}
             >
               RSVP for Convention
@@ -504,7 +504,7 @@ export const AlumniDashboard: React.FC = () => {
               <div className="text-xs font-bold text-sky-600">Fund Target: ₹40,00,000 (62% Achieved)</div>
               <Button
                 size="sm"
-                className="w-full bg-sky-600 hover:bg-sky-700 text-white"
+                className="w-full bg-pink-400 hover:bg-pink-500 text-white"
                 onClick={() => addToast('success', 'Pledge Recorded', 'Thank you for modernizing campus labs!')}
               >
                 Pledge ₹25,000
@@ -519,7 +519,7 @@ export const AlumniDashboard: React.FC = () => {
               <div className="text-xs font-bold text-red-600">Fund Target: ₹10,00,000 (92% Achieved)</div>
               <Button
                 size="sm"
-                className="w-full bg-red-600 hover:bg-red-700 text-white"
+                className="w-full bg-pink-500 hover:bg-pink-600 text-white"
                 onClick={() => addToast('success', 'Pledge Recorded', 'Thank you for empowering hackathon winners!')}
               >
                 Pledge ₹5,000

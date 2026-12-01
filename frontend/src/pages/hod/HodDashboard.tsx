@@ -82,7 +82,7 @@ export const HodDashboard: React.FC = () => {
         <div className="flex items-center gap-3">
           <Button
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-bold"
             onClick={() => setShowCircularModal(true)}
           >
             <Send className="w-4 h-4 mr-1.5" />
@@ -227,7 +227,7 @@ export const HodDashboard: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowCircularModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-red-600 hover:bg-red-700 text-white font-bold">
+                <Button size="sm" type="submit" className="bg-pink-500 hover:bg-pink-600 text-white font-bold">
                   Publish to Department
                 </Button>
               </div>

@@ -159,7 +159,7 @@ export const PlacementOfficerDashboard: React.FC = () => {
           </Button>
           <Button
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs"
             onClick={() => setIsAddJobModalOpen(true)}
           >
             <Plus className="w-4 h-4 mr-1.5" />
@@ -204,8 +204,8 @@ export const PlacementOfficerDashboard: React.FC = () => {
             <p className="text-[10px] text-slate-500">Eligible final years</p>
           </div>
           <div className="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-sky-600 dark:text-sky-400">2. Shortlisted</span>
-            <div className="text-xl font-black text-sky-600 dark:text-sky-400">520</div>
+            <span className="text-[10px] uppercase font-bold text-pink-500 dark:text-pink-300">2. Shortlisted</span>
+            <div className="text-xl font-black text-pink-500 dark:text-pink-300">520</div>
             <p className="text-[10px] text-slate-500">Resume & CGPA match</p>
           </div>
           <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900 space-y-1">
@@ -273,7 +273,7 @@ export const PlacementOfficerDashboard: React.FC = () => {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="e.g. Oracle India"
-              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-red-500"
+              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
             />
           </div>
           <div>
@@ -284,7 +284,7 @@ export const PlacementOfficerDashboard: React.FC = () => {
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="e.g. Software Engineer - Cloud Infrastructure"
-              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-red-500"
+              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -295,7 +295,7 @@ export const PlacementOfficerDashboard: React.FC = () => {
                 required
                 value={packageLPA}
                 onChange={(e) => setPackageLPA(Number(e.target.value))}
-                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-red-500"
+                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
               />
             </div>
             <div>
@@ -306,13 +306,13 @@ export const PlacementOfficerDashboard: React.FC = () => {
                 required
                 value={minCgpa}
                 onChange={(e) => setMinCgpa(Number(e.target.value))}
-                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-red-500"
+                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
               />
             </div>
           </div>
           <div className="flex justify-end gap-3 pt-3">
             <Button variant="ghost" onClick={() => setIsAddJobModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-red-600 hover:bg-red-700 text-white">Publish Placement Drive</Button>
+            <Button type="submit" className="bg-pink-500 hover:bg-pink-600 text-white">Publish Placement Drive</Button>
           </div>
         </form>
       </Modal>

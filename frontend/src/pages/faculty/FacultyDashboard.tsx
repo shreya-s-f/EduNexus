@@ -162,7 +162,7 @@ export const FacultyDashboard: React.FC = () => {
           </Button>
           <Button
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-bold"
             onClick={() => setShowAssignModal(true)}
           >
             <Plus className="w-4 h-4 mr-1.5" />
@@ -212,7 +212,7 @@ export const FacultyDashboard: React.FC = () => {
               {presentCount} Present
             </span>
             <span className="text-xs text-slate-400">•</span>
-            <span className="text-xs font-bold text-red-600 dark:text-red-400">
+            <span className="text-xs font-bold text-pink-600 dark:text-pink-300">
               {absentCount} Absent
             </span>
             <Button size="sm" variant="outline" onClick={markAllPresent} className="ml-2 text-xs">
@@ -252,7 +252,7 @@ export const FacultyDashboard: React.FC = () => {
           <div className="flex items-end">
             <Button
               onClick={handleMarkAttendance}
-              className="w-full bg-red-600 hover:bg-red-700 text-white font-bold"
+              className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold"
               size="sm"
             >
               Commit Attendance to Server
@@ -362,7 +362,7 @@ export const FacultyDashboard: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowAssignModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-red-600 hover:bg-red-700 text-white">
+                <Button size="sm" type="submit" className="bg-pink-500 hover:bg-pink-600 text-white">
                   Publish Assignment
                 </Button>
               </div>
@@ -398,7 +398,7 @@ export const FacultyDashboard: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowMaterialModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-sky-600 hover:bg-sky-700 text-white">
+                <Button size="sm" type="submit" className="bg-pink-400 hover:bg-pink-500 text-white">
                   Upload to Portal
                 </Button>
               </div>

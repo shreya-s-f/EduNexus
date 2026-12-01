@@ -41,7 +41,7 @@ export const DepartmentsPage: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <Link to="/campus-map">
-            <Button variant="outline" className="border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
+            <Button variant="outline" className="border-red-500 text-pink-600 dark:text-pink-300 hover:bg-red-50 dark:hover:bg-red-950/40">
               📍 View on Campus Map
             </Button>
           </Link>
