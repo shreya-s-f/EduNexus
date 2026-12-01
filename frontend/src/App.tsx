@@ -66,6 +66,18 @@ const AdminAwareLayout: React.FC = () => {
   return <PublicLayout />;
 };
 
+const AlumniAwareLayout: React.FC = () => {
+  const { user } = useAuth();
+  if (user?.role === 'ALUMNI') {
+    return (
+      <DashboardLayout>
+        <Outlet />
+      </DashboardLayout>
+    );
+  }
+  return <PublicLayout />;
+};
+
 export const App: React.FC = () => {
   return (
     <Routes>
@@ -76,14 +88,18 @@ export const App: React.FC = () => {
         <Route path="/departments/:code" element={<DepartmentDetailPage />} />
         <Route path="/facilities" element={<FacilitiesPage />} />
         <Route path="/placements" element={<PlacementsPage />} />
-        <Route path="/events" element={<EventsPage />} />
         <Route path="/clubs" element={<ClubsPage />} />
-        <Route path="/gallery" element={<CampusGalleryPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/emergency" element={<EmergencyPage />} />
         <Route path="/scholarships" element={<ScholarshipsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      {/* Alumni-Sidebar Aware Pages */}
+      <Route element={<AlumniAwareLayout />}>
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/gallery" element={<CampusGalleryPage />} />
       </Route>
 
       {/* Admin-Sidebar Aware Pages */}
@@ -193,10 +209,12 @@ export const App: React.FC = () => {
       <Route
         path="/alumni/*"
         element={
-          <ProtectedRoute allowedRoles={['ALUMNI']}>
+          <ProtectedRoute allowedRoles={['ALUMNI', 'ADMIN']}>
             <DashboardLayout>
               <Routes>
                 <Route path="dashboard" element={<AlumniDashboard />} />
+                <Route path="mentorship" element={<AlumniDashboard />} />
+                <Route path="referrals" element={<AlumniDashboard />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>
