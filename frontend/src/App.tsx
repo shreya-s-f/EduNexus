@@ -62,6 +62,7 @@ export const App: React.FC = () => {
         <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/departments/:code" element={<DepartmentDetailPage />} />
         <Route path="/facilities" element={<FacilitiesPage />} />
+        <Route path="/placements" element={<PlacementsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/clubs" element={<ClubsPage />} />
         <Route path="/gallery" element={<CampusGalleryPage />} />
@@ -78,7 +79,6 @@ export const App: React.FC = () => {
         <Route path="/timetable" element={<TimetablePage />} />
         <Route path="/exams" element={<ExamsResultsPage />} />
         <Route path="/assignments" element={<AssignmentsPage />} />
-        <Route path="/placements" element={<PlacementsPage />} />
         <Route path="/library" element={<LibraryPage />} />
         <Route path="/complaints" element={<ComplaintsPage />} />
         <Route path="/notices" element={<NoticeBoardPage />} />
@@ -97,6 +97,7 @@ export const App: React.FC = () => {
                 <Route path="profile" element={<StudentProfile />} />
                 <Route path="attendance" element={<StudentAttendancePage />} />
                 <Route path="assignments" element={<AssignmentsPage />} />
+                <Route path="placements" element={<PlacementsPage />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>
