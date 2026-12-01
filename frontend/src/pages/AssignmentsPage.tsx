@@ -14,6 +14,7 @@ import {
   Filter,
   Code,
   Github,
+  Plus,
 } from 'lucide-react';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
@@ -71,6 +72,42 @@ export const AssignmentsPage: React.FC = () => {
 
   // Feedback modal state
   const [viewingFeedback, setViewingFeedback] = useState<SubmissionItem | null>(null);
+
+  // Faculty/HOD Create Assignment Modal
+  const canCreateAssignment = user?.role === 'FACULTY' || user?.role === 'HOD' || user?.role === 'ADMIN';
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [newAssignForm, setNewAssignForm] = useState({
+    title: '',
+    subjectCode: '21IS61',
+    subjectName: 'Software Architecture & Design Patterns',
+    description: '',
+    dueDate: '2026-12-15',
+    totalMarks: '25',
+  });
+  const [isCreating, setIsCreating] = useState(false);
+
+  const handleCreateAssignment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newAssignForm.title.trim()) return;
+    setIsCreating(true);
+    try {
+      await api.post('/assignments', {
+        ...newAssignForm,
+        department: 'ISE',
+        semester: 6,
+        totalMarks: Number(newAssignForm.totalMarks) || 25,
+        dueDate: new Date(newAssignForm.dueDate).toISOString(),
+      });
+      addToast('success', 'Assignment Published', `"${newAssignForm.title}" published for students.`);
+      setShowCreateModal(false);
+      setNewAssignForm({ ...newAssignForm, title: '', description: '' });
+      await fetchAssignmentsAndSubmissions();
+    } catch (err) {
+      addToast('error', 'Failed', 'Could not publish assignment.');
+    } finally {
+      setIsCreating(false);
+    }
+  };
 
   // Fallback BEC 6th Sem ISE Assignments
   const fallbackAssignments: AssignmentItem[] = [
@@ -423,16 +460,24 @@ export const AssignmentsPage: React.FC = () => {
           </button>
         </div>
 
-        {/* Search input */}
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Search by code or title..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-pink-400"
-          />
+        {/* Search input + Faculty/HOD Create Button */}
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <div className="relative flex-1 md:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search by code or title..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-pink-400"
+            />
+          </div>
+          {canCreateAssignment && (
+            <Button size="sm" onClick={() => setShowCreateModal(true)} className="shrink-0 text-xs font-bold">
+              <Plus className="w-3.5 h-3.5 mr-1" />
+              Give Assignment
+            </Button>
+          )}
         </div>
       </div>
 
@@ -735,6 +780,78 @@ export const AssignmentsPage: React.FC = () => {
                 Close
               </Button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Faculty/HOD Give Assignment Modal */}
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white dark:bg-zinc-950 rounded-2xl border border-pink-200 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
+            <h3 className="text-lg font-extrabold text-zinc-900 dark:text-white">Give New Course Assignment</h3>
+            <form onSubmit={handleCreateAssignment} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold mb-1">Assignment Title *</label>
+                <input
+                  type="text"
+                  required
+                  value={newAssignForm.title}
+                  onChange={(e) => setNewAssignForm({ ...newAssignForm, title: e.target.value })}
+                  placeholder="e.g. Distributed Microservices Design"
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Subject Code</label>
+                  <select
+                    value={newAssignForm.subjectCode}
+                    onChange={(e) => setNewAssignForm({ ...newAssignForm, subjectCode: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  >
+                    <option value="21IS61">21IS61</option>
+                    <option value="21IS62">21IS62</option>
+                    <option value="21IS63">21IS63</option>
+                    <option value="21IS64">21IS64</option>
+                    <option value="21IS65">21IS65</option>
+                    <option value="21ISMP68">21ISMP68</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Max Marks</label>
+                  <input
+                    type="number"
+                    value={newAssignForm.totalMarks}
+                    onChange={(e) => setNewAssignForm({ ...newAssignForm, totalMarks: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Due Date</label>
+                <input
+                  type="date"
+                  value={newAssignForm.dueDate}
+                  onChange={(e) => setNewAssignForm({ ...newAssignForm, dueDate: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Description *</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={newAssignForm.description}
+                  onChange={(e) => setNewAssignForm({ ...newAssignForm, description: e.target.value })}
+                  placeholder="Enter deliverables and rubric instructions..."
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button variant="ghost" size="sm" type="button" onClick={() => setShowCreateModal(false)}>Cancel</Button>
+                <Button size="sm" type="submit" isLoading={isCreating}>Publish Assignment</Button>
+              </div>
+            </form>
           </div>
         </div>
       )}

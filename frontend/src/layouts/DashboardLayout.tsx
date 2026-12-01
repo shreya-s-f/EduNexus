@@ -55,7 +55,19 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       ];
     }
 
-    if (role === 'FACULTY' || role === 'HOD') {
+    if (role === 'HOD') {
+      return [
+        { label: 'HOD Dashboard', href: '/hod/dashboard', icon: LayoutDashboard },
+        { label: 'Mark Attendance', href: '/faculty/attendance', icon: Award },
+        { label: 'Study Notes', href: '/notes', icon: BookOpen },
+        { label: 'Assignments', href: '/assignments', icon: FileText },
+        { label: 'Class Timetable', href: '/timetable', icon: Clock },
+        { label: 'Notices', href: '/notices', icon: FileText },
+        { label: 'Campus AI', href: '/ai-assistant', icon: Sparkles },
+      ];
+    }
+
+    if (role === 'FACULTY') {
       return [
         { label: 'Faculty Dashboard', href: '/faculty/dashboard', icon: LayoutDashboard },
         { label: 'Mark Attendance', href: '/faculty/attendance', icon: Award },
