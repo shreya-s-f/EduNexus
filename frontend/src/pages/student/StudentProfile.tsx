@@ -249,7 +249,7 @@ export const StudentProfile: React.FC = () => {
               {skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-pink-200 dark:border-pink-400/30 text-sky-700 dark:text-sky-300 text-xs font-semibold"
                 >
                   <span>{skill}</span>
                   {isEditing && (
@@ -327,7 +327,7 @@ export const StudentProfile: React.FC = () => {
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 hover:text-sky-500 cursor-pointer" />
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-zinc-400">{p.desc}</p>
-                <span className="inline-block text-[10px] font-mono text-sky-600 dark:text-sky-400 font-semibold">{p.tech}</span>
+                <span className="inline-block text-[10px] font-mono text-pink-500 dark:text-pink-300 font-semibold">{p.tech}</span>
               </div>
             ))}
           </div>

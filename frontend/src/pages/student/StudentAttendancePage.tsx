@@ -181,7 +181,7 @@ export const StudentAttendancePage: React.FC = () => {
         </div>
         <Button
           size="sm"
-          className="bg-red-600 hover:bg-red-700 text-white font-bold"
+          className="bg-pink-500 hover:bg-pink-600 text-white font-bold"
           onClick={() => setShowLeaveModal(true)}
         >
           <PlusCircle className="w-4 h-4 mr-1.5" />
@@ -426,7 +426,7 @@ export const StudentAttendancePage: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowLeaveModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-red-600 hover:bg-red-700 text-white">
+                <Button size="sm" type="submit" className="bg-pink-500 hover:bg-pink-600 text-white">
                   Submit to HOD
                 </Button>
               </div>

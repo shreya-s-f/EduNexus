@@ -338,8 +338,8 @@ export const AssignmentsPage: React.FC = () => {
 
   return (
     <div className="w-full space-y-6">
-      {/* Header Banner with Clean Ratios & Gradient */}
-      <div className="rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-6 sm:p-8 text-white shadow-3d-red flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/20">
+      {/* Header Banner with Light Pink, White & Dark Black Glass Gradient */}
+      <div className="rounded-3xl bg-gradient-to-r from-pink-400 via-pink-500 to-zinc-950 p-6 sm:p-8 text-white shadow-3d-pink flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-pink-200/35 backdrop-blur-xl">
         <div className="space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
             <Badge variant="primary" className="bg-white/25 text-white border-transparent">
@@ -378,15 +378,15 @@ export const AssignmentsPage: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-black border border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+      <div className="p-4 rounded-2xl glass-panel flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
           <button
             onClick={() => setActiveTab('ALL')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'ALL'
-                ? 'bg-red-600 text-white shadow-md'
-                : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200'
+                ? 'bg-pink-500 text-white shadow-md shadow-pink-500/25'
+                : 'bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:bg-pink-50 dark:hover:bg-zinc-800'
             }`}
           >
             All Courses ({assignments.length})
@@ -395,8 +395,8 @@ export const AssignmentsPage: React.FC = () => {
             onClick={() => setActiveTab('PENDING')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'PENDING'
-                ? 'bg-amber-600 text-white shadow-md'
-                : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200'
+                ? 'bg-zinc-900 text-pink-300 border border-pink-400/50 shadow-md'
+                : 'bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:bg-pink-50 dark:hover:bg-zinc-800'
             }`}
           >
             Pending ({stats.pending})
@@ -405,8 +405,8 @@ export const AssignmentsPage: React.FC = () => {
             onClick={() => setActiveTab('SUBMITTED')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'SUBMITTED'
-                ? 'bg-sky-600 text-white shadow-md'
-                : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200'
+                ? 'bg-pink-400 text-white shadow-md'
+                : 'bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:bg-pink-50 dark:hover:bg-zinc-800'
             }`}
           >
             Under Review ({stats.submitted})
@@ -415,8 +415,8 @@ export const AssignmentsPage: React.FC = () => {
             onClick={() => setActiveTab('EVALUATED')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'EVALUATED'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-200'
+                ? 'bg-pink-600 text-white shadow-md'
+                : 'bg-white/70 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:bg-pink-50 dark:hover:bg-zinc-800'
             }`}
           >
             Graded ({stats.evaluated})
@@ -431,7 +431,7 @@ export const AssignmentsPage: React.FC = () => {
             placeholder="Search by code or title..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-pink-400"
           />
         </div>
       </div>
@@ -454,7 +454,7 @@ export const AssignmentsPage: React.FC = () => {
                 {/* Header with Badges */}
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/60">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30/60">
                       {assignment.subjectCode}
                     </span>
                     {isEvaluated ? (
@@ -553,7 +553,7 @@ export const AssignmentsPage: React.FC = () => {
           <div className="w-full max-w-lg bg-white dark:bg-black rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl p-6 sm:p-8 space-y-6">
             <div className="flex items-start justify-between">
               <div>
-                <span className="font-mono text-xs font-bold text-red-600 dark:text-red-400 px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950">
+                <span className="font-mono text-xs font-bold text-pink-600 dark:text-pink-300 px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950">
                   {submittingAssignment.subjectCode}
                 </span>
                 <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
@@ -584,7 +584,7 @@ export const AssignmentsPage: React.FC = () => {
                     placeholder="https://github.com/rahul-sharma/my-project"
                     value={submissionUrl}
                     onChange={(e) => setSubmissionUrl(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-pink-400"
                   />
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1">
@@ -601,7 +601,7 @@ export const AssignmentsPage: React.FC = () => {
                   placeholder="Mention instructions for running tests, Docker commands, or architectural decisions..."
                   value={submissionNotes}
                   onChange={(e) => setSubmissionNotes(e.target.value)}
-                  className="w-full p-3 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
+                  className="w-full p-3 text-xs rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-pink-400"
                 />
               </div>
 
@@ -722,7 +722,7 @@ export const AssignmentsPage: React.FC = () => {
                 href={viewingFeedback.contentOrUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-500 dark:text-pink-300 hover:underline"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 Inspect Submitted Solution Repo
