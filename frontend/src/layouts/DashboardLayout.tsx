@@ -82,9 +82,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     if (role === 'PLACEMENT_OFFICER') {
       return [
         { label: 'Placement Hub', href: '/placement/dashboard', icon: LayoutDashboard },
-        { label: 'Placement Drives', href: '/placements', icon: Briefcase },
-        { label: 'Student Applications', href: '/placements', icon: FileText },
-        { label: 'Alumni Network', href: '/alumni/dashboard', icon: GraduationCap },
+        { label: 'Placement Drives', href: '/placement/drives', icon: Briefcase },
+        { label: 'Student Applications', href: '/placement/applications', icon: FileText },
+        { label: 'Alumni Network', href: '/placement/alumni', icon: GraduationCap },
         { label: 'Campus AI', href: '/ai-assistant', icon: Sparkles },
       ];
     }
