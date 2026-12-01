@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GraduationCap, Lock, Mail, User, Building2, Hash, Phone } from 'lucide-react';
-import { Card } from '../components/common/Card';
+import { Card3D } from '../components/3d/Card3D';
+import { Campus3DOrbit } from '../components/3d/Campus3DOrbit';
 import { Button } from '../components/common/Button';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotification } from '../contexts/NotificationContext';
@@ -50,145 +51,150 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-lg w-full space-y-6">
-        <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex items-center gap-2 mb-2">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">EduNexus</span>
+    <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-6 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-lg w-full space-y-4">
+        <div className="text-center space-y-1.5">
+          <div className="flex justify-center">
+            <Campus3DOrbit variant="compact" />
+          </div>
+          <Link to="/" className="inline-flex items-center gap-2">
+            <span className="text-2xl font-extrabold text-zinc-900 dark:text-white flex items-center gap-1.5">
+              EduNexus
+              <span className="w-2 h-2 rounded-full bg-pink-400 animate-pulse" />
+            </span>
           </Link>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Create Campus Account</h2>
-          <p className="text-xs text-slate-500">Register as a Student, Faculty Member, or Campus Scholar</p>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">Create Campus Account</h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Register as a Student, Faculty Member, or Campus Scholar</p>
         </div>
 
-        <Card className="p-6 sm:p-8 space-y-4">
-          {errorMsg && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 text-xs text-rose-700 dark:text-rose-300">
-              {errorMsg}
-            </div>
-          )}
-
-          <form onSubmit={handleRegister} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Full Name *
-              </label>
-              <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g. Rahul Sharma"
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Email Address *
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="student@edunexus.demo"
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Password *
-                </label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                  <input
-                    type="password"
-                    required
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    placeholder="••••••••"
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Role
-                </label>
-                <select
-                  value={formData.role}
-                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                >
-                  <option value="STUDENT">Student</option>
-                  <option value="FACULTY">Faculty Member</option>
-                  <option value="ALUMNI">Alumni</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Department
-                </label>
-                <select
-                  value={formData.department}
-                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                >
-                  <option value="ISE">Information Science & Engg.</option>
-                  <option value="CSE">Computer Science & Engg.</option>
-                  <option value="ECE">Electronics & Communication</option>
-                  <option value="ME">Mechanical Engineering</option>
-                  <option value="CV">Civil Engineering</option>
-                  <option value="EEE">Electrical & Electronics</option>
-                </select>
-              </div>
-            </div>
-
-            {formData.role === 'STUDENT' && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  University Seat Number (USN)
-                </label>
-                <div className="relative">
-                  <Hash className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                  <input
-                    type="text"
-                    value={formData.usn}
-                    onChange={(e) => setFormData({ ...formData, usn: e.target.value })}
-                    placeholder="e.g. 1EN21IS045"
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none uppercase"
-                  />
-                </div>
+        <Card3D glowColor="pink" intensity={8}>
+          <div className="p-6 sm:p-7 space-y-4 bg-white/80 dark:bg-black/80 backdrop-blur-xl rounded-2xl border border-pink-200/70 dark:border-pink-400/25">
+            {errorMsg && (
+              <div className="p-3 rounded-xl bg-pink-50 dark:bg-pink-950/60 border border-pink-300 text-xs text-pink-700 dark:text-pink-300">
+                {errorMsg}
               </div>
             )}
 
-            <Button type="submit" isLoading={isLoading} className="w-full mt-2">
-              Complete Registration
-            </Button>
-          </form>
+            <form onSubmit={handleRegister} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  Full Name *
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-pink-400 absolute left-3 top-3" />
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="e.g. Rahul Sharma"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
+                  />
+                </div>
+              </div>
 
-          <div className="text-center pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
-            Already registered?{' '}
-            <Link to="/login" className="font-bold text-brand-600 hover:underline">
-              Sign In here
-            </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    Email Address *
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-pink-400 absolute left-3 top-3" />
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="student@edunexus.demo"
+                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    Password *
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-pink-400 absolute left-3 top-3" />
+                    <input
+                      type="password"
+                      required
+                      value={formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      placeholder="••••••••"
+                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    Role
+                  </label>
+                  <select
+                    value={formData.role}
+                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
+                  >
+                    <option value="STUDENT">Student</option>
+                    <option value="FACULTY">Faculty Member</option>
+                    <option value="ALUMNI">Alumni</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    Department
+                  </label>
+                  <select
+                    value={formData.department}
+                    onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
+                  >
+                    <option value="ISE">Information Science & Engg.</option>
+                    <option value="CSE">Computer Science & Engg.</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CV">Civil Engineering</option>
+                    <option value="EEE">Electrical & Electronics</option>
+                  </select>
+                </div>
+              </div>
+
+              {formData.role === 'STUDENT' && (
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    University Seat Number (USN)
+                  </label>
+                  <div className="relative">
+                    <Hash className="w-4 h-4 text-pink-400 absolute left-3 top-3" />
+                    <input
+                      type="text"
+                      value={formData.usn}
+                      onChange={(e) => setFormData({ ...formData, usn: e.target.value })}
+                      placeholder="e.g. 1EN21IS045"
+                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 text-sm text-zinc-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none uppercase"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <Button type="submit" isLoading={isLoading} className="w-full mt-2 shadow-3d-pink">
+                Complete Registration
+              </Button>
+            </form>
+
+            <div className="text-center pt-2 border-t border-pink-100 dark:border-zinc-800 text-xs text-zinc-500">
+              Already registered?{' '}
+              <Link to="/login" className="font-bold text-pink-600 dark:text-pink-300 hover:underline">
+                Sign In here
+              </Link>
+            </div>
           </div>
-        </Card>
+        </Card3D>
       </div>
     </div>
   );
