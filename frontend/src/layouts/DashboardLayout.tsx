@@ -59,6 +59,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       return [
         { label: 'Faculty Dashboard', href: '/faculty/dashboard', icon: LayoutDashboard },
         { label: 'Mark Attendance', href: '/faculty/attendance', icon: Award },
+        { label: 'Study Notes', href: '/notes', icon: BookOpen },
         { label: 'Assignments', href: '/assignments', icon: FileText },
         { label: 'Class Timetable', href: '/timetable', icon: Clock },
         { label: 'Notices', href: '/notices', icon: FileText },
@@ -96,6 +97,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       { label: 'Weekly Timetable', href: '/timetable', icon: Clock },
       { label: 'Exams & SGPA Results', href: '/exams', icon: Calendar },
       { label: 'Assignments', href: '/assignments', icon: FileText },
+      { label: 'Study Notes', href: '/notes', icon: BookOpen },
       { label: 'Placement Portal', href: '/placements', icon: Briefcase },
       { label: 'Central Library', href: '/library', icon: BookOpen },
       { label: 'Submit Grievance', href: '/complaints', icon: AlertCircle },

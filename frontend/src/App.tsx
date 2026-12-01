@@ -28,6 +28,7 @@ import { ScholarshipsPage } from './pages/ScholarshipsPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { ComplaintsPage } from './pages/ComplaintsPage';
 import { AssignmentsPage } from './pages/AssignmentsPage';
+import { NotesPage } from './pages/NotesPage';
 
 // Dashboards
 import { StudentDashboard } from './pages/student/StudentDashboard';
@@ -81,6 +82,7 @@ export const App: React.FC = () => {
         <Route path="/library" element={<LibraryPage />} />
         <Route path="/complaints" element={<ComplaintsPage />} />
         <Route path="/notices" element={<NoticeBoardPage />} />
+        <Route path="/notes" element={<NotesPage />} />
         <Route path="/ai-assistant" element={<AIAssistantPage />} />
       </Route>
 

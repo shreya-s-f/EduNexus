@@ -219,12 +219,29 @@ export const FacultyDashboard: React.FC = () => {
     }
   };
 
-  const handleUploadMaterial = (e: React.FormEvent) => {
+  const handleUploadMaterial = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!materialTitle) return;
-    setShowMaterialModal(false);
-    addToast('success', 'Study Material Uploaded', `"${materialTitle}" uploaded to ${selectedDept} digital course repository.`);
-    setMaterialTitle('');
+    if (!materialTitle.trim()) return;
+    const subjectObj = (subjectCatalog[selectedDept] || subjectCatalog.ISE).find(
+      (s) => s.code === selectedSubject
+    );
+    try {
+      await api.post('/notes', {
+        title: materialTitle.trim(),
+        subjectCode: selectedSubject,
+        subjectName: subjectObj?.name || selectedSubject,
+        department: selectedDept,
+        semester: 6,
+        section: selectedDivision,
+        moduleNumber: 'Module Notes',
+        content: `Uploaded by ${user?.name || 'Faculty'} for ${selectedDept} Division ${selectedDivision}.`,
+      });
+      setShowMaterialModal(false);
+      addToast('success', 'Study Notes Published', `"${materialTitle}" saved to Notes repository for ${selectedDept} students.`);
+      setMaterialTitle('');
+    } catch (err) {
+      addToast('error', 'Upload Failed', 'Could not save study notes.');
+    }
   };
 
   const faculty = data?.faculty || {

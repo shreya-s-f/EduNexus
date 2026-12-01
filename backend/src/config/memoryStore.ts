@@ -12,6 +12,7 @@ export interface MemoryStoreData {
   assignments: any[];
   submissions: any[];
   notices: any[];
+  notes: any[];
   events: any[];
   eventRegistrations: any[];
   clubs: any[];
@@ -47,6 +48,7 @@ export const memoryStore: MemoryStoreData = {
   assignments: [],
   submissions: [],
   notices: [],
+  notes: [],
   events: [],
   eventRegistrations: [],
   clubs: [],
