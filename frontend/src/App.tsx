@@ -1,8 +1,9 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { PublicLayout } from './layouts/PublicLayout';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { useAuth } from './contexts/AuthContext';
 
 // Public Pages
 import { HomePage } from './pages/HomePage';
@@ -38,6 +39,18 @@ import { PlacementOfficerDashboard } from './pages/placement/PlacementOfficerDas
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AlumniDashboard } from './pages/alumni/AlumniDashboard';
 
+const PortalAwareLayout: React.FC = () => {
+  const { user } = useAuth();
+  if (user) {
+    return (
+      <DashboardLayout>
+        <Outlet />
+      </DashboardLayout>
+    );
+  }
+  return <PublicLayout />;
+};
+
 export const App: React.FC = () => {
   return (
     <Routes>
@@ -48,23 +61,27 @@ export const App: React.FC = () => {
         <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/departments/:code" element={<DepartmentDetailPage />} />
         <Route path="/facilities" element={<FacilitiesPage />} />
-        <Route path="/placements" element={<PlacementsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/clubs" element={<ClubsPage />} />
         <Route path="/gallery" element={<CampusGalleryPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/campus-map" element={<CampusMapPage />} />
         <Route path="/emergency" element={<EmergencyPage />} />
-        <Route path="/ai-assistant" element={<AIAssistantPage />} />
         <Route path="/scholarships" element={<ScholarshipsPage />} />
-        <Route path="/notices" element={<NoticeBoardPage />} />
-        <Route path="/timetable" element={<TimetablePage />} />
-        <Route path="/exams" element={<ExamsResultsPage />} />
-        <Route path="/library" element={<LibraryPage />} />
-        <Route path="/assignments" element={<AssignmentsPage />} />
-        <Route path="/complaints" element={<ComplaintsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      {/* Shared Portal Pages: renders inside DashboardLayout with sidebar when logged in, PublicLayout when guest */}
+      <Route element={<PortalAwareLayout />}>
+        <Route path="/timetable" element={<TimetablePage />} />
+        <Route path="/exams" element={<ExamsResultsPage />} />
+        <Route path="/assignments" element={<AssignmentsPage />} />
+        <Route path="/placements" element={<PlacementsPage />} />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/complaints" element={<ComplaintsPage />} />
+        <Route path="/notices" element={<NoticeBoardPage />} />
+        <Route path="/ai-assistant" element={<AIAssistantPage />} />
       </Route>
 
       {/* Student Portal Routes */}
