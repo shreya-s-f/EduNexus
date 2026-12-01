@@ -92,8 +92,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     if (role === 'ALUMNI') {
       return [
         { label: 'Alumni Hub', href: '/alumni/dashboard', icon: LayoutDashboard },
-        { label: 'Mentorship Desk', href: '/alumni/dashboard', icon: Users },
-        { label: 'Job Referrals Board', href: '/alumni/dashboard', icon: Briefcase },
+        { label: 'Mentorship Desk', href: '/alumni/mentorship', icon: Users },
+        { label: 'Job Referrals Board', href: '/alumni/referrals', icon: Briefcase },
         { label: 'Campus Events', href: '/events', icon: Calendar },
         { label: 'Campus Gallery', href: '/gallery', icon: Compass },
         { label: 'Central Library', href: '/library', icon: BookOpen },
