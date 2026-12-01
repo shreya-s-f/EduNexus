@@ -167,7 +167,7 @@ export const LibraryPage: React.FC = () => {
     <div className="w-full space-y-8">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-pink-600 dark:text-pink-300 text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Central University Library & Knowledge Center</span>
         </div>
@@ -199,7 +199,7 @@ export const LibraryPage: React.FC = () => {
                 <div>
                   <h4 className="font-bold text-xs text-slate-900 dark:text-white">{item.title}</h4>
                   <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">{item.author}</p>
-                  <p className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 mt-1">
+                  <p className="text-[11px] font-semibold text-pink-500 dark:text-pink-300 mt-1">
                     Due: {item.dueDate} ({item.daysLeft} days remaining)
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export const LibraryPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, author, or ISBN..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-black text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:outline-none shadow-2xs"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-black text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none shadow-2xs"
           />
         </div>
 
@@ -271,7 +271,7 @@ export const LibraryPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 text-xs text-slate-500 dark:text-zinc-400 pt-3 border-t border-slate-100 dark:border-zinc-800">
-                <div className="flex items-center gap-1.5 text-red-600 dark:text-sky-400 font-medium">
+                <div className="flex items-center gap-1.5 text-pink-600 dark:text-pink-300 font-medium">
                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">{b.rackLocation}</span>
                 </div>
@@ -284,7 +284,7 @@ export const LibraryPage: React.FC = () => {
                 onClick={() => handleIssueBook(b)}
                 isLoading={issuingBookId === b._id}
                 disabled={b.availableCopies <= 0}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs"
+                className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs"
                 size="sm"
               >
                 {b.availableCopies > 0 ? 'Issue to Student Pass' : 'Currently Checked Out'}

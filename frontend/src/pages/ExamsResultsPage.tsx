@@ -166,7 +166,7 @@ export const ExamsResultsPage: React.FC = () => {
           </Button>
           <Button
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs"
             onClick={handleDownloadMarksheet}
           >
             <Download className="w-4 h-4 mr-1.5" />
@@ -205,7 +205,7 @@ export const ExamsResultsPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Card className="p-6 text-center border-t-4 border-t-sky-500">
               <span className="text-xs text-slate-500 dark:text-zinc-400 font-semibold uppercase">Latest Semester SGPA</span>
-              <h2 className="text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">
+              <h2 className="text-4xl font-black text-pink-500 dark:text-pink-300 mt-2">
                 {resultData?.sgpa || 8.85}
               </h2>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Semester 5 Examination (Passed with 24 Credits)</p>
@@ -264,7 +264,7 @@ export const ExamsResultsPage: React.FC = () => {
                       <td className="py-4 px-4 text-center font-mono">{sub.internalMarks}</td>
                       <td className="py-4 px-4 text-center font-mono">{sub.externalMarks}</td>
                       <td className="py-4 px-4 text-center font-mono font-bold text-slate-900 dark:text-white">{sub.totalMarks}</td>
-                      <td className="py-4 px-4 text-center font-bold text-red-600 dark:text-sky-400">{sub.gradePoint}</td>
+                      <td className="py-4 px-4 text-center font-bold text-pink-600 dark:text-pink-300">{sub.gradePoint}</td>
                       <td className="py-4 px-4 text-center">
                         <Badge variant="primary" size="sm">{sub.grade}</Badge>
                       </td>
@@ -293,7 +293,7 @@ export const ExamsResultsPage: React.FC = () => {
                   <div key={idx} className="p-3.5 rounded-xl border border-slate-100 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">
                     <div>
                       <span className="font-bold text-slate-900 dark:text-white block">{slot.subjectName}</span>
-                      <span className="text-slate-500 dark:text-zinc-400">{slot.subjectCode} • Hall: <span className="font-semibold text-red-600 dark:text-sky-400">{slot.roomNumber}</span></span>
+                      <span className="text-slate-500 dark:text-zinc-400">{slot.subjectCode} • Hall: <span className="font-semibold text-pink-600 dark:text-pink-300">{slot.roomNumber}</span></span>
                     </div>
                     <div className="text-right">
                       <span className="font-bold text-slate-900 dark:text-white block">{slot.date}</span>
@@ -362,7 +362,7 @@ export const ExamsResultsPage: React.FC = () => {
                 <Button variant="ghost" size="sm" type="button" onClick={() => setShowReevalModal(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" type="submit" className="bg-red-600 hover:bg-red-700 text-white">
+                <Button size="sm" type="submit" className="bg-pink-500 hover:bg-pink-600 text-white">
                   Pay & Submit Request
                 </Button>
               </div>

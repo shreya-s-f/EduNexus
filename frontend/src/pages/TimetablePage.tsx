@@ -103,7 +103,7 @@ export const TimetablePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-pink-600 dark:text-pink-300 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Autonomous Academic Calendar 2026</span>
           </div>
@@ -116,7 +116,7 @@ export const TimetablePage: React.FC = () => {
         </div>
         <Button
           size="sm"
-          className="bg-red-600 hover:bg-red-700 text-white font-bold"
+          className="bg-pink-500 hover:bg-pink-600 text-white font-bold"
           onClick={handleDownloadPDF}
         >
           <Download className="w-4 h-4 mr-1.5" />
@@ -179,7 +179,7 @@ export const TimetablePage: React.FC = () => {
               </div>
 
               <div className="text-right shrink-0">
-                <span className="font-mono text-xs font-bold text-red-600 dark:text-sky-400 block">
+                <span className="font-mono text-xs font-bold text-pink-600 dark:text-pink-300 block">
                   {slot.startTime} – {slot.endTime}
                 </span>
                 <Badge
