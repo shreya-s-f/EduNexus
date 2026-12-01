@@ -19,6 +19,7 @@ import {
   Building,
   GraduationCap,
   ExternalLink,
+  Bell,
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -44,6 +45,8 @@ export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useNotification();
   const [dashboardData, setDashboardData] = useState<any>(null);
+  const [timetableNotifications, setTimetableNotifications] = useState<any[]>([]);
+  const [latestNotices, setLatestNotices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Modals state
@@ -62,8 +65,14 @@ export const StudentDashboard: React.FC = () => {
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const res = await api.get('/students/dashboard');
-        setDashboardData(res.data.data);
+        const [dashRes, ttNotifRes, noticesRes] = await Promise.all([
+          api.get('/students/dashboard'),
+          api.get('/timetable/notifications').catch(() => null),
+          api.get('/notices').catch(() => null),
+        ]);
+        setDashboardData(dashRes.data.data);
+        if (ttNotifRes?.data?.data) setTimetableNotifications(ttNotifRes.data.data);
+        if (noticesRes?.data?.data) setLatestNotices(noticesRes.data.data.slice(0, 3));
       } catch (err) {
         console.error('Failed to load student dashboard', err);
       } finally {
@@ -217,6 +226,52 @@ export const StudentDashboard: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      {/* Live Timetable Change Notifications & Latest Campus Notices */}
+      {(timetableNotifications.length > 0 || latestNotices.length > 0) && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {timetableNotifications.length > 0 && (
+            <div className="p-4 rounded-2xl glass-pink border border-pink-300/80 dark:border-pink-400/35 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-pink-700 dark:text-pink-300 flex items-center gap-1.5">
+                  <Bell className="w-4 h-4 animate-bounce" />
+                  Timetable Change Alert from Faculty
+                </span>
+                <Link to="/timetable" className="text-[11px] font-bold text-pink-600 dark:text-pink-300 hover:underline">
+                  View Timetable →
+                </Link>
+              </div>
+              {timetableNotifications.slice(0, 2).map((n: any) => (
+                <p key={n._id} className="text-xs text-zinc-800 dark:text-zinc-200 bg-white/60 dark:bg-black/50 p-2.5 rounded-xl border border-pink-200/50 dark:border-zinc-800">
+                  <strong>{n.title}:</strong> {n.message}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {latestNotices.length > 0 && (
+            <div className="p-4 rounded-2xl glass-panel border border-pink-200/70 dark:border-zinc-800 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-zinc-900 dark:text-white flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-pink-500" />
+                  Latest Faculty & Campus Notices
+                </span>
+                <Link to="/notices" className="text-[11px] font-bold text-pink-600 dark:text-pink-300 hover:underline">
+                  All Notices →
+                </Link>
+              </div>
+              <div className="space-y-1.5">
+                {latestNotices.slice(0, 2).map((notice: any) => (
+                  <div key={notice._id} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-center justify-between gap-2 bg-pink-50/50 dark:bg-zinc-950 p-2 rounded-xl border border-pink-100 dark:border-zinc-800">
+                    <span className="truncate font-semibold">{notice.title}</span>
+                    <Badge variant="primary" size="sm">{notice.category}</Badge>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Attendance Shortage Smart Warning if applicable */}
       <div className="p-4 rounded-2xl glass-pink text-zinc-900 dark:text-pink-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">

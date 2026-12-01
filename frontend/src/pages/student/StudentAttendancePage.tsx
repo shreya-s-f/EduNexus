@@ -360,6 +360,33 @@ export const StudentAttendancePage: React.FC = () => {
           </div>
         </Card>
       )}
+
+      {/* Live Marked Attendance Log from Faculty / Database */}
+      {(summary as any)?.recentMarkedRecords && (summary as any).recentMarkedRecords.length > 0 && (
+        <Card className="p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold text-base text-zinc-900 dark:text-white flex items-center gap-2">
+              <CheckCircle className="w-4 h-4 text-pink-500" />
+              <span>Recently Marked Class Sessions (Live Database Sync)</span>
+            </h3>
+            <Badge variant="primary">{(summary as any).recentMarkedRecords.length} Records</Badge>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {(summary as any).recentMarkedRecords.map((rec: any, i: number) => (
+              <div key={rec._id || i} className="p-3 rounded-xl bg-pink-50/60 dark:bg-zinc-950 border border-pink-200/70 dark:border-zinc-800 flex items-center justify-between text-xs">
+                <div>
+                  <span className="font-bold text-zinc-900 dark:text-white block">{rec.subjectCode} • Div {rec.section || 'A'}</span>
+                  <span className="text-[11px] text-zinc-500">{rec.date} • {rec.facultyName || 'Faculty'}</span>
+                </div>
+                <Badge variant={rec.status === 'present' ? 'success' : 'danger'} size="sm">
+                  {rec.status?.toUpperCase()}
+                </Badge>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
       {/* Modal: Apply for Leave */}
       {showLeaveModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
