@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Card } from '../../components/common/Card';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -9,313 +10,479 @@ import {
   Users,
   Building,
   Plus,
-  CheckCircle,
-  Clock,
-  Download,
-  Filter,
+  Trash2,
+  ExternalLink,
+  Search,
   Sparkles,
-  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useNotification } from '../../contexts/NotificationContext';
 
+type PlacementTab = 'hub' | 'drives' | 'applications';
+
 export const PlacementOfficerDashboard: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const { addToast } = useNotification();
+
+  const getTabFromPath = (): PlacementTab => {
+    if (location.pathname.includes('/drives')) return 'drives';
+    if (location.pathname.includes('/applications')) return 'applications';
+    return 'hub';
+  };
+
+  const [activeTab, setActiveTab] = useState<PlacementTab>(getTabFromPath());
   const [jobs, setJobs] = useState<any[]>([]);
+  const [applications, setApplications] = useState<any[]>([]);
   const [analytics, setAnalytics] = useState<any>(null);
   const [isAddJobModalOpen, setIsAddJobModalOpen] = useState(false);
+
+  // Filters
+  const [appSearch, setAppSearch] = useState('');
+  const [appStatusFilter, setAppStatusFilter] = useState('ALL');
 
   // New job state
   const [companyName, setCompanyName] = useState('');
   const [role, setRole] = useState('');
-  const [packageLPA, setPackageLPA] = useState(14);
-  const [location, setLocation] = useState('Bengaluru');
-  const [minCgpa, setMinCgpa] = useState(7.5);
-  const [deadline, setDeadline] = useState('2026-12-15');
-
-  const fallbackJobs = [
-    {
-      _id: 'job_google',
-      companyName: 'Google Cloud Platform',
-      role: 'Software Development Engineer II (Cloud & Distributed Systems)',
-      packageLPA: 38.5,
-      location: 'Bengaluru / Hyderabad',
-      minCgpa: 8.0,
-      deadline: '2026-12-10',
-      status: 'Assessment Ongoing',
-      applicantsCount: 148,
-    },
-    {
-      _id: 'job_microsoft',
-      companyName: 'Microsoft Azure',
-      role: 'Supportability & Cloud Solutions Engineer',
-      packageLPA: 26.0,
-      location: 'Bengaluru, India',
-      minCgpa: 7.5,
-      deadline: '2026-12-18',
-      status: 'Open',
-      applicantsCount: 210,
-    },
-    {
-      _id: 'job_cisco',
-      companyName: 'Cisco Systems',
-      role: 'Network Software Engineer',
-      packageLPA: 18.0,
-      location: 'Bengaluru, India',
-      minCgpa: 7.0,
-      deadline: '2026-12-22',
-      status: 'Open',
-      applicantsCount: 195,
-    },
-    {
-      _id: 'job_bosch',
-      companyName: 'Bosch Global Software Technologies',
-      role: 'Embedded AI & Automotive Firmware Engineer',
-      packageLPA: 12.5,
-      location: 'Bengaluru / Pune',
-      minCgpa: 6.8,
-      deadline: '2026-12-25',
-      status: 'Interview Round',
-      applicantsCount: 312,
-    },
-    {
-      _id: 'job_infosys',
-      companyName: 'Infosys Limited',
-      role: 'Specialist Programmer (Power Programmer Track)',
-      packageLPA: 9.5,
-      location: 'Mysuru / Bengaluru',
-      minCgpa: 6.5,
-      deadline: '2027-01-05',
-      status: 'Open',
-      applicantsCount: 420,
-    },
-  ];
+  const [packageLPA, setPackageLPA] = useState('14');
+  const [locationStr, setLocationStr] = useState('Bengaluru');
+  const [minCgpa, setMinCgpa] = useState('7.5');
+  const [deadline, setDeadline] = useState('2026-12-28');
+  const [jobDescription, setJobDescription] = useState('');
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [jobsRes, statsRes] = await Promise.all([
-          api.get('/placements/jobs').catch(() => null),
-          api.get('/placements/analytics').catch(() => null),
-        ]);
-        setJobs(jobsRes?.data?.data?.length ? jobsRes.data.data : fallbackJobs);
-        setAnalytics(statsRes?.data?.data || null);
-      } catch (err) {
-        setJobs(fallbackJobs);
-      }
-    };
-    fetchData();
+    setActiveTab(getTabFromPath());
+  }, [location.pathname]);
+
+  const fetchPlacementData = async () => {
+    try {
+      const [jobsRes, statsRes, appsRes] = await Promise.all([
+        api.get('/placements/jobs').catch(() => null),
+        api.get('/placements/analytics').catch(() => null),
+        api.get('/placements/applications').catch(() => null),
+      ]);
+      if (jobsRes?.data?.data) setJobs(jobsRes.data.data);
+      if (statsRes?.data?.data) setAnalytics(statsRes.data.data);
+      if (appsRes?.data?.data) setApplications(appsRes.data.data);
+    } catch (err) {
+      console.error('Failed to load placement data', err);
+    }
+  };
+
+  useEffect(() => {
+    fetchPlacementData();
   }, []);
 
-  const handleCreateJob = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!companyName || !role) return;
-    const newDrive = {
-      _id: 'job_' + Date.now(),
-      companyName,
-      role,
-      packageLPA: Number(packageLPA),
-      location,
-      minCgpa: Number(minCgpa),
-      deadline,
-      status: 'Open',
-      applicantsCount: 0,
-    };
-    setJobs([newDrive, ...jobs]);
-    setIsAddJobModalOpen(false);
-    addToast('success', 'Placement Drive Created', `Active drive registered for ${companyName} (${role}).`);
-    setCompanyName('');
-    setRole('');
+  const handleTabSwitch = (tab: PlacementTab) => {
+    setActiveTab(tab);
+    if (tab === 'hub') navigate('/placement/dashboard');
+    if (tab === 'drives') navigate('/placement/drives');
+    if (tab === 'applications') navigate('/placement/applications');
   };
 
-  const handleExportOffers = () => {
-    addToast('success', 'Export Complete', 'Downloaded comprehensive 2025-26 campus offer report (CSV/Excel).');
+  const handleCreateJob = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!companyName.trim() || !role.trim()) return;
+    try {
+      const res = await api.post('/placements/jobs', {
+        companyName: companyName.trim(),
+        role: role.trim(),
+        packageLPA: Number(packageLPA),
+        location: locationStr,
+        minCgpa: Number(minCgpa),
+        deadline,
+        jobDescription,
+      });
+      setJobs((prev) => [res.data.data, ...prev]);
+      setIsAddJobModalOpen(false);
+      addToast('success', 'Placement Drive Published', `${companyName} (${role}) is now open for eligible students!`);
+      setCompanyName('');
+      setRole('');
+      setJobDescription('');
+    } catch (err: any) {
+      addToast('error', 'Failed', err.response?.data?.message || 'Could not publish drive.');
+    }
   };
+
+  const handleDeleteJob = async (id: string, company: string) => {
+    try {
+      await api.delete(`/placements/jobs/${id}`);
+      setJobs((prev) => prev.filter((j) => j._id !== id));
+      addToast('info', 'Drive Closed', `Removed ${company} drive.`);
+    } catch (err) {
+      addToast('error', 'Failed', 'Could not remove drive.');
+    }
+  };
+
+  const handleUpdateAppStatus = async (id: string, status: string, name: string) => {
+    try {
+      await api.patch(`/placements/applications/${id}`, { status });
+      setApplications((prev) => prev.map((a) => (a._id === id ? { ...a, status } : a)));
+      addToast('success', 'Status Updated', `${name}'s application marked as ${status}.`);
+    } catch (err) {
+      addToast('error', 'Failed', 'Could not update application status.');
+    }
+  };
+
+  const filteredApps = applications.filter((a) => {
+    const matchesStatus = appStatusFilter === 'ALL' || a.status === appStatusFilter;
+    const q = appSearch.toLowerCase();
+    const matchesQuery =
+      !q ||
+      a.studentName?.toLowerCase().includes(q) ||
+      a.studentUsn?.toLowerCase().includes(q) ||
+      a.companyName?.toLowerCase().includes(q) ||
+      a.jobRole?.toLowerCase().includes(q);
+    return matchesStatus && matchesQuery;
+  });
 
   return (
-    <div className="w-full space-y-8">
-      {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-sky-500/20">
+    <div className="w-full space-y-6">
+      {/* Header Banner */}
+      <div className="rounded-3xl bg-gradient-to-r from-pink-400 via-pink-500 to-zinc-950 p-6 sm:p-8 text-white shadow-3d-pink flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border border-pink-200/35">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>University Training & Placement Directorate</span>
+            <span>Training & Placement Directorate • BEC Bagalkote</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold">Corporate Relations & Placement Hub</h1>
-          <p className="text-xs sm:text-sm text-slate-300">
-            Head of Placements: Prof. Sandeep Hegde • Active Season 2025-26 • 96.4% Campus Conversion
+          <h1 className="text-2xl sm:text-3xl font-extrabold">Placement Officer Command Hub</h1>
+          <p className="text-xs sm:text-sm text-pink-50/90">
+            Coordinate corporate recruitment drives, shortlist student applicants, and track placement offers across all branches.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
-            size="sm"
-            variant="secondary"
-            className="bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs"
-            onClick={handleExportOffers}
-          >
-            <Download className="w-4 h-4 mr-1.5" />
-            Export Offer Report
-          </Button>
-          <Button
-            size="sm"
-            className="bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs"
-            onClick={() => setIsAddJobModalOpen(true)}
-          >
-            <Plus className="w-4 h-4 mr-1.5" />
-            New Campus Drive
-          </Button>
-        </div>
+        <Button size="sm" variant="pink" onClick={() => setIsAddJobModalOpen(true)} className="font-bold shrink-0">
+          <Plus className="w-4 h-4 mr-1.5" />
+          Launch New Drive
+        </Button>
       </div>
 
-      {/* Analytics Overview */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-5 text-center border-l-4 border-l-sky-500">
-          <TrendingUp className="w-6 h-6 text-sky-500 mx-auto mb-2" />
-          <h3 className="text-2xl font-black text-slate-900 dark:text-white">₹48.0 LPA</h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Highest CTC Secured</p>
-        </Card>
-        <Card className="p-5 text-center border-l-4 border-l-emerald-500">
-          <Briefcase className="w-6 h-6 text-emerald-500 mx-auto mb-2" />
-          <h3 className="text-2xl font-black text-slate-900 dark:text-white">₹9.4 LPA</h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Average Campus CTC</p>
-        </Card>
-        <Card className="p-5 text-center border-l-4 border-l-red-500">
-          <Users className="w-6 h-6 text-red-500 mx-auto mb-2" />
-          <h3 className="text-2xl font-black text-slate-900 dark:text-white">620+</h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Offers Rolled Out</p>
-        </Card>
-        <Card className="p-5 text-center border-l-4 border-l-amber-500">
-          <Building className="w-6 h-6 text-amber-500 mx-auto mb-2" />
-          <h3 className="text-2xl font-black text-slate-900 dark:text-white">154</h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Visiting Recruiters</p>
-        </Card>
+      {/* Tab Switcher */}
+      <div className="flex flex-wrap items-center gap-2 p-2 rounded-2xl glass-panel">
+        {[
+          { id: 'hub', label: 'Placement Hub & Analytics', icon: TrendingUp },
+          { id: 'drives', label: `Placement Drives (${jobs.length})`, icon: Briefcase },
+          { id: 'applications', label: `Student Applications (${applications.length})`, icon: Users },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => handleTabSwitch(tab.id as PlacementTab)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                isActive
+                  ? 'bg-pink-500 text-white shadow-3d-pink'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-pink-50 dark:hover:bg-zinc-900'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Candidate Pipeline Tracker */}
-      <Card className="p-6 space-y-4">
-        <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-          Active Recruitment Pipeline Funnel (2026 Batch)
-        </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs">
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">1. Registered</span>
-            <div className="text-xl font-black text-slate-900 dark:text-white">840</div>
-            <p className="text-[10px] text-slate-500">Eligible final years</p>
+      {/* TAB 1: HUB & ANALYTICS */}
+      {activeTab === 'hub' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card className="p-5 text-center border-l-4 border-l-pink-500">
+              <Building className="w-6 h-6 text-pink-500 mx-auto mb-2" />
+              <h3 className="text-2xl font-black text-zinc-900 dark:text-white">{analytics?.totalCompanies || 154}+</h3>
+              <p className="text-xs text-zinc-500 mt-1">Visiting Companies</p>
+            </Card>
+            <Card className="p-5 text-center border-l-4 border-l-emerald-500">
+              <CheckCircle2 className="w-6 h-6 text-emerald-500 mx-auto mb-2" />
+              <h3 className="text-2xl font-black text-zinc-900 dark:text-white">{analytics?.studentsPlaced || 620}</h3>
+              <p className="text-xs text-zinc-500 mt-1">Students Placed</p>
+            </Card>
+            <Card className="p-5 text-center border-l-4 border-l-zinc-900 dark:border-l-pink-300">
+              <TrendingUp className="w-6 h-6 text-zinc-900 dark:text-pink-300 mx-auto mb-2" />
+              <h3 className="text-2xl font-black text-zinc-900 dark:text-white">{analytics?.highestPackage || '₹48.0 LPA'}</h3>
+              <p className="text-xs text-zinc-500 mt-1">Highest Package</p>
+            </Card>
+            <Card className="p-5 text-center border-l-4 border-l-pink-400">
+              <Briefcase className="w-6 h-6 text-pink-400 mx-auto mb-2" />
+              <h3 className="text-2xl font-black text-zinc-900 dark:text-white">{analytics?.placementPercentage || '96.4%'}</h3>
+              <p className="text-xs text-zinc-500 mt-1">Placement Ratio</p>
+            </Card>
           </div>
-          <div className="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-pink-500 dark:text-pink-300">2. Shortlisted</span>
-            <div className="text-xl font-black text-pink-500 dark:text-pink-300">520</div>
-            <p className="text-[10px] text-slate-500">Resume & CGPA match</p>
-          </div>
-          <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-purple-600 dark:text-purple-400">3. Online Test</span>
-            <div className="text-xl font-black text-purple-600 dark:text-purple-400">290</div>
-            <p className="text-[10px] text-slate-500">Aptitude & Coding</p>
-          </div>
-          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400">4. Tech Interview</span>
-            <div className="text-xl font-black text-amber-600 dark:text-amber-400">145</div>
-            <p className="text-[10px] text-slate-500">Technical & HR rounds</p>
-          </div>
-          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400">5. Selected</span>
-            <div className="text-xl font-black text-emerald-600 dark:text-emerald-400">92</div>
-            <p className="text-[10px] text-slate-500">Direct offers extended</p>
-          </div>
-        </div>
-      </Card>
 
-      {/* Registered Companies & Active Drives */}
-      <Card className="p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-4">
-          <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-            Active Placement Drives & Eligibility Criteria
-          </h3>
-          <span className="text-xs text-slate-400">{jobs.length} Active Drives</span>
-        </div>
-
-        <div className="divide-y divide-slate-100 dark:divide-zinc-800">
-          {jobs.map((job) => (
-            <div key={job._id} className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-slate-700 dark:text-zinc-300">
-                  {job.companyName.charAt(0)}
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-white">{job.role}</h4>
-                  <p className="text-slate-500 dark:text-zinc-400">{job.companyName} • {job.location}</p>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Card className="p-6 space-y-4">
+              <h3 className="font-extrabold text-base text-zinc-900 dark:text-white">Top Campus Recruiters</h3>
+              <div className="space-y-2.5">
+                {(analytics?.topRecruiters || []).map((rec: any, idx: number) => (
+                  <div key={idx} className="p-3 rounded-xl bg-pink-50/50 dark:bg-zinc-950 border border-pink-200/60 dark:border-zinc-800 flex items-center justify-between text-xs">
+                    <span className="font-bold text-zinc-900 dark:text-white">{rec.name}</span>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="neutral" size="sm">{rec.offers} Offers</Badge>
+                      <Badge variant="primary" size="sm">{rec.highestPackage}</Badge>
+                    </div>
+                  </div>
+                ))}
               </div>
+            </Card>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-extrabold text-red-600 dark:text-emerald-400 text-sm">
-                  ₹{job.packageLPA} LPA
-                </span>
-                <Badge variant="neutral">Min CGPA: {job.minCgpa}</Badge>
-                <Badge variant="primary">{job.applicantsCount || 42} Applicants</Badge>
-                <Badge variant="success">{job.status || 'Active'}</Badge>
-                <span className="text-slate-400 text-[11px]">Deadline: {job.deadline}</span>
+            <Card className="p-6 space-y-4">
+              <h3 className="font-extrabold text-base text-zinc-900 dark:text-white">Package Tier Distribution</h3>
+              <div className="space-y-3">
+                {(analytics?.packageDistribution || []).map((tier: any, idx: number) => (
+                  <div key={idx} className="space-y-1">
+                    <div className="flex justify-between text-xs font-semibold">
+                      <span className="text-zinc-700 dark:text-zinc-300">{tier.tier}</span>
+                      <span className="text-pink-600 dark:text-pink-300 font-bold">{tier.count} Offers</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-pink-100 dark:bg-zinc-900 overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-pink-400 to-pink-500 rounded-full"
+                        style={{ width: `${Math.min(100, Math.round((tier.count / 280) * 100))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          ))}
+            </Card>
+          </div>
         </div>
-      </Card>
+      )}
 
-      {/* Modal for adding placement drive */}
-      <Modal isOpen={isAddJobModalOpen} onClose={() => setIsAddJobModalOpen(false)} title="Register New Campus Drive">
-        <form onSubmit={handleCreateJob} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Company Name</label>
-            <input
-              type="text"
-              required
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="e.g. Oracle India"
-              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Job Role</label>
-            <input
-              type="text"
-              required
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              placeholder="e.g. Software Engineer - Cloud Infrastructure"
-              className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
+      {/* TAB 2: PLACEMENT DRIVES MANAGEMENT */}
+      {activeTab === 'drives' && (
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-pink-100 dark:border-zinc-800 pb-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Package (CTC in LPA)</label>
+              <h3 className="font-extrabold text-base text-zinc-900 dark:text-white">Active Corporate Recruitment Drives</h3>
+              <p className="text-xs text-zinc-500">All drives created here are immediately visible to eligible students.</p>
+            </div>
+            <Button size="sm" onClick={() => setIsAddJobModalOpen(true)}>
+              <Plus className="w-3.5 h-3.5 mr-1" />
+              Add Drive
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {jobs.map((job) => (
+              <div key={job._id} className="p-4 rounded-2xl border border-pink-200/70 dark:border-zinc-800 bg-white/75 dark:bg-zinc-950 flex flex-col justify-between gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold text-pink-600 dark:text-pink-300">{job.companyName}</p>
+                    <h4 className="font-extrabold text-sm text-zinc-900 dark:text-white">{job.role}</h4>
+                    <p className="text-[11px] text-zinc-500 mt-0.5">{job.location} • Min CGPA: {job.minCgpa} • Deadline: {job.deadline}</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Badge variant="success" size="sm">₹{job.packageLPA} LPA</Badge>
+                    <button
+                      onClick={() => handleDeleteJob(job._id, job.companyName)}
+                      className="p-1.5 rounded-lg text-pink-600 hover:bg-pink-50 dark:hover:bg-zinc-900"
+                      title="Close Drive"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-pink-100 dark:border-zinc-800 text-xs">
+                  <span className="text-zinc-500">Applicants: <strong>{job.applicantsCount || 0}</strong></span>
+                  <Badge variant="primary" size="sm">{job.status || 'Open'}</Badge>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* TAB 3: STUDENT APPLICATIONS TRACKER */}
+      {activeTab === 'applications' && (
+        <Card className="p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-pink-100 dark:border-zinc-800 pb-4">
+            <div>
+              <h3 className="font-extrabold text-base text-zinc-900 dark:text-white">Student Placement Applications</h3>
+              <p className="text-xs text-zinc-500">Review resumes, shortlist candidates, schedule interviews, and issue selections.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-pink-400 absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  value={appSearch}
+                  onChange={(e) => setAppSearch(e.target.value)}
+                  placeholder="Search USN, student, company..."
+                  className="pl-8 pr-3 py-1.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+                />
+              </div>
+              <select
+                value={appStatusFilter}
+                onChange={(e) => setAppStatusFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+              >
+                <option value="ALL">All Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="border border-pink-200/70 dark:border-zinc-800 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-pink-50/70 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 font-semibold border-b border-pink-200/60 dark:border-zinc-800">
+                <tr>
+                  <th className="py-3 px-4">Student & USN</th>
+                  <th className="py-3 px-4">Dept & CGPA</th>
+                  <th className="py-3 px-4">Company & Role</th>
+                  <th className="py-3 px-4">Resume</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Update Decision</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-pink-100 dark:divide-zinc-800">
+                {filteredApps.map((app) => (
+                  <tr key={app._id} className="hover:bg-pink-50/40 dark:hover:bg-zinc-900/60">
+                    <td className="py-3 px-4">
+                      <p className="font-bold text-zinc-900 dark:text-white">{app.studentName}</p>
+                      <p className="font-mono text-[11px] text-pink-600 dark:text-pink-300">{app.studentUsn}</p>
+                    </td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-300">
+                      {app.studentDepartment} • <strong>{app.studentCgpa}</strong>
+                    </td>
+                    <td className="py-3 px-4">
+                      <p className="font-bold text-zinc-900 dark:text-white">{app.companyName}</p>
+                      <p className="text-[11px] text-zinc-500">{app.jobRole}</p>
+                    </td>
+                    <td className="py-3 px-4">
+                      <a href={app.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-pink-600 dark:text-pink-300 font-semibold hover:underline">
+                        <ExternalLink className="w-3 h-3" /> CV
+                      </a>
+                    </td>
+                    <td className="py-3 px-4">
+                      <Badge
+                        variant={
+                          app.status === 'Selected'
+                            ? 'success'
+                            : app.status === 'Rejected'
+                            ? 'danger'
+                            : app.status === 'Shortlisted' || app.status === 'Interview Scheduled'
+                            ? 'primary'
+                            : 'neutral'
+                        }
+                        size="sm"
+                      >
+                        {app.status}
+                      </Badge>
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <select
+                        value={app.status}
+                        onChange={(e) => handleUpdateAppStatus(app._id, e.target.value, app.studentName)}
+                        className="px-2.5 py-1 rounded-lg border border-pink-200 dark:border-zinc-700 bg-white dark:bg-black text-[11px] font-semibold"
+                      >
+                        <option value="Applied">Applied</option>
+                        <option value="Shortlisted">Shortlisted</option>
+                        <option value="Interview Scheduled">Interview Scheduled</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* Add Placement Drive Modal */}
+      <Modal
+        isOpen={isAddJobModalOpen}
+        onClose={() => setIsAddJobModalOpen(false)}
+        title="Launch New Campus Placement Drive"
+      >
+        <form onSubmit={handleCreateJob} className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold mb-1">Company Name *</label>
               <input
-                type="number"
+                type="text"
                 required
-                value={packageLPA}
-                onChange={(e) => setPackageLPA(Number(e.target.value))}
-                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder="e.g. Atlassian"
+                className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Minimum CGPA</label>
+              <label className="block text-xs font-semibold mb-1">Job Role *</label>
+              <input
+                type="text"
+                required
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                placeholder="e.g. Software Engineer"
+                className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-semibold mb-1">CTC (LPA)</label>
+              <input
+                type="number"
+                step="0.5"
+                value={packageLPA}
+                onChange={(e) => setPackageLPA(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Min CGPA</label>
               <input
                 type="number"
                 step="0.1"
-                required
                 value={minCgpa}
-                onChange={(e) => setMinCgpa(Number(e.target.value))}
-                className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-black text-sm focus:ring-2 focus:ring-pink-400"
+                onChange={(e) => setMinCgpa(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Deadline</label>
+              <input
+                type="date"
+                value={deadline}
+                onChange={(e) => setDeadline(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
               />
             </div>
           </div>
-          <div className="flex justify-end gap-3 pt-3">
-            <Button variant="ghost" onClick={() => setIsAddJobModalOpen(false)}>Cancel</Button>
-            <Button type="submit" className="bg-pink-500 hover:bg-pink-600 text-white">Publish Placement Drive</Button>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Location</label>
+            <input
+              type="text"
+              value={locationStr}
+              onChange={(e) => setLocationStr(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Job Description</label>
+            <textarea
+              rows={3}
+              value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)}
+              placeholder="Role responsibilities & interview rounds..."
+              className="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-zinc-800 bg-white dark:bg-black text-xs"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="ghost" size="sm" type="button" onClick={() => setIsAddJobModalOpen(false)}>Cancel</Button>
+            <Button size="sm" type="submit">Publish Drive</Button>
           </div>
         </form>
       </Modal>
     </div>
   );
 };
+export default PlacementOfficerDashboard;
