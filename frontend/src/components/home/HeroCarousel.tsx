@@ -136,8 +136,8 @@ export const HeroCarousel: React.FC = () => {
       </div>
 
       {/* 100% Screen Fitted Edge-to-Edge Carousel - Zero Side Margins */}
-      <div className="relative h-[650px] sm:h-[720px] lg:h-[86vh] min-h-[640px] w-full overflow-hidden bg-black">
-        {/* Background Images with smooth crossfade - Clean and unblocked */}
+      <div className="relative h-[650px] sm:h-[720px] lg:h-[86vh] min-h-[640px] w-full overflow-hidden bg-white dark:bg-black">
+        {/* Bright, Vibrant Background Images with NO dark transparent overlay */}
         {slides.map((slide, idx) => (
           <div
             key={slide.id}
@@ -148,11 +148,8 @@ export const HeroCarousel: React.FC = () => {
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover object-center transform scale-100 transition-transform duration-7000 ease-out"
+              className="w-full h-full object-cover object-center brightness-110 contrast-105 saturate-110 transform scale-100 transition-transform duration-7000 ease-out"
             />
-            {/* Clean dark gradient overlay to ensure crystal clear readability without blocking the photo */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-black/20" />
           </div>
         ))}
 
@@ -175,19 +172,19 @@ export const HeroCarousel: React.FC = () => {
                 </span>
               </div>
 
-              {/* Title & Description */}
-              <div className="space-y-4 my-auto max-w-4xl">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] drop-shadow-md">
+              {/* Title & Description inside crisp frosted-glass container so photo stays bright */}
+              <div className="space-y-4 my-auto max-w-3xl p-5 sm:p-7 rounded-3xl bg-black/35 backdrop-blur-md border border-white/25 shadow-2xl">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white drop-shadow-md">
                   Basaveshwar Engineering College, Bagalkote
                 </h1>
-                <p className="text-base sm:text-lg text-slate-100 max-w-3xl font-normal leading-relaxed text-justify-clean drop-shadow">
+                <p className="text-sm sm:text-base text-white/95 max-w-3xl font-medium leading-relaxed text-justify-clean">
                   Established in 1963 by Biluru Gurubasava Mahaswamiji under B.V.V. Sangha, this premier Government-Aided
                   Autonomous institute houses state-of-the-art research laboratories, modern computing clusters, and student
                   hostels nestled atop the scenic Vidyagiri hillocks in Bagalkote, Karnataka.
                 </p>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-4 pt-3">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link to="/campus-map">
                     <Button size="lg" variant="primary" className="shadow-3d-pink font-bold">
                       📍 Interactive Campus & Karnataka Map
@@ -197,7 +194,7 @@ export const HeroCarousel: React.FC = () => {
                     <Button
                       size="lg"
                       variant="outline"
-                      className="bg-black/50 hover:bg-black/70 border-white/40 text-white backdrop-blur-md hover:border-white font-bold"
+                      className="bg-white/90 hover:bg-white border-pink-300 text-zinc-900 font-bold shadow-md"
                     >
                       About 60-Year Legacy
                     </Button>
@@ -206,7 +203,7 @@ export const HeroCarousel: React.FC = () => {
                     <Button
                       size="lg"
                       variant="outline"
-                      className="bg-sky-950/40 hover:bg-sky-950/60 border-sky-400/50 text-sky-200 backdrop-blur-md font-bold"
+                      className="bg-black/75 hover:bg-black border-pink-300/60 text-pink-200 font-bold shadow-md"
                     >
                       Student Login
                     </Button>
@@ -249,16 +246,16 @@ export const HeroCarousel: React.FC = () => {
                 </div>
               </div>
 
-              {/* Main Title & Description */}
-              <div className="space-y-4 my-auto">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+              {/* Main Title & Description in crisp frosted glass */}
+              <div className="space-y-4 my-auto max-w-3xl p-5 sm:p-7 rounded-3xl bg-black/35 backdrop-blur-md border border-white/25 shadow-2xl">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
                   {active.title}{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-sky-300 drop-shadow">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-white to-pink-200 drop-shadow">
                     {active.highlight}
                   </span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-slate-200 max-w-2xl font-normal leading-relaxed text-justify-clean">
+                <p className="text-base sm:text-lg text-white/95 max-w-2xl font-normal leading-relaxed text-justify-clean">
                   {active.subtitle}
                 </p>
 

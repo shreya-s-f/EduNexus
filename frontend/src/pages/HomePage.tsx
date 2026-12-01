@@ -239,9 +239,9 @@ export const HomePage: React.FC = () => {
                 <img
                   src="/college-campus.jpg"
                   alt="Basaveshwar Engineering College Main Campus"
-                  className="w-full h-[450px] object-cover object-center"
+                  className="w-full h-[450px] object-cover object-center brightness-110 contrast-105 saturate-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 dark:bg-black/90 backdrop-blur-md border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white">
                   <div className="flex items-center justify-between">
                     <div>
