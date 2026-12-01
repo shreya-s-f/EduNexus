@@ -160,10 +160,13 @@ export const App: React.FC = () => {
       <Route
         path="/placement/*"
         element={
-          <ProtectedRoute allowedRoles={['PLACEMENT_OFFICER']}>
+          <ProtectedRoute allowedRoles={['PLACEMENT_OFFICER', 'ADMIN']}>
             <DashboardLayout>
               <Routes>
                 <Route path="dashboard" element={<PlacementOfficerDashboard />} />
+                <Route path="drives" element={<PlacementOfficerDashboard />} />
+                <Route path="applications" element={<PlacementOfficerDashboard />} />
+                <Route path="alumni" element={<AlumniDashboard />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>
