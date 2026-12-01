@@ -102,3 +102,50 @@ export const createNotice = async (req: Request, res: Response) => {
     return sendError(res, 'Failed to publish notice: ' + error.message, 500);
   }
 };
+
+export const updateNotice = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { title, content, category, priority, department, isPinned } = req.body;
+
+    if (!title || !content) {
+      return sendError(res, 'Notice title and content are required.', 400);
+    }
+
+    const sentences = content.split('. ');
+    const summary = sentences.length > 2 ? sentences.slice(0, 2).join('. ') + '.' : content;
+    const updatedBy = req.user?.name || 'Faculty Member';
+
+    if (isUsingMemoryStore) {
+      const idx = memoryStore.notices.findIndex((n) => n._id === id);
+      if (idx === -1) {
+        return sendError(res, 'Notice not found', 404);
+      }
+      memoryStore.notices[idx] = {
+        ...memoryStore.notices[idx],
+        title,
+        content,
+        summary,
+        category: category || memoryStore.notices[idx].category,
+        priority: priority || memoryStore.notices[idx].priority,
+        department: department || memoryStore.notices[idx].department,
+        isPinned: isPinned !== undefined ? isPinned : memoryStore.notices[idx].isPinned,
+        updatedBy,
+        updatedAt: new Date(),
+      };
+      return sendSuccess(res, memoryStore.notices[idx], 'Notice updated successfully');
+    }
+
+    const updated = await Notice.findByIdAndUpdate(
+      id,
+      { $set: { title, content, summary, category, priority, department, isPinned } },
+      { new: true }
+    );
+    if (!updated) {
+      return sendError(res, 'Notice not found', 404);
+    }
+    return sendSuccess(res, updated, 'Notice updated successfully');
+  } catch (error: any) {
+    return sendError(res, 'Failed to update notice: ' + error.message, 500);
+  }
+};
