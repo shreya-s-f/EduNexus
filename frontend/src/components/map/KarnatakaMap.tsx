@@ -70,7 +70,7 @@ export const KarnatakaMap: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* Banner */}
-      <div className="p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/20">
+      <div className="p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-pink-400 via-pink-500 to-zinc-950 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/20">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const KarnatakaMap: React.FC = () => {
           <div>
             <div className="flex items-center justify-between">
               <Badge variant="primary" size="sm">Karnataka Geo-Hub</Badge>
-              <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">{active.distance}</span>
+              <span className="text-xs font-mono font-bold text-pink-600 dark:text-pink-300">{active.distance}</span>
             </div>
             <h3 className="text-xl font-black text-slate-900 dark:text-white mt-2">
               {active.name}
@@ -272,7 +272,7 @@ export const KarnatakaMap: React.FC = () => {
             </div>
             <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
               <span className="font-semibold">GPS Coordinates:</span>
-              <span className="font-mono text-red-600 dark:text-sky-400">{active.coordinates}</span>
+              <span className="font-mono text-pink-600 dark:text-pink-300">{active.coordinates}</span>
             </div>
           </div>
 
@@ -321,7 +321,7 @@ export const KarnatakaMap: React.FC = () => {
             rel="noopener noreferrer"
             className="block"
           >
-            <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs" size="sm">
+            <Button className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs" size="sm">
               <ExternalLink className="w-4 h-4 mr-1.5" />
               Open Live Google Maps Navigation
             </Button>

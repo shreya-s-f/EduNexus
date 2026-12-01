@@ -256,7 +256,7 @@ export const CampusMapPage: React.FC = () => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-pink-600 dark:text-pink-300 text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Basaveshwar Engineering College (Autonomous), Bagalkot</span>
         </div>
@@ -312,7 +312,7 @@ export const CampusMapPage: React.FC = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search: ISE Dept, Boys Hostel, Library, Canteen..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-black text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-black text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-pink-400 focus:outline-none"
               />
             </div>
 
@@ -478,7 +478,7 @@ export const CampusMapPage: React.FC = () => {
                       {selectedLocation.roomNumber && (
                         <>
                           <ChevronRight className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                          <span className="font-mono text-red-600 dark:text-sky-400">
+                          <span className="font-mono text-pink-600 dark:text-pink-300">
                             {selectedLocation.roomNumber}
                           </span>
                         </>
@@ -539,7 +539,7 @@ export const CampusMapPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="block pt-2"
               >
-                <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs" size="sm">
+                <Button className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs" size="sm">
                   <Navigation className="w-4 h-4 mr-1.5" />
                   Start Turn-by-Turn GPS Navigation
                 </Button>

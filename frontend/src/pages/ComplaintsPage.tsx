@@ -149,7 +149,7 @@ export const ComplaintsPage: React.FC = () => {
     <div className="w-full space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-pink-600 dark:text-pink-300 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Campus Grievance & Maintenance Helpdesk</span>
           </div>
@@ -163,7 +163,7 @@ export const ComplaintsPage: React.FC = () => {
 
         <Button
           onClick={() => setIsSubmitModalOpen(true)}
-          className="gap-2 shrink-0 bg-red-600 hover:bg-red-700 text-white font-bold"
+          className="gap-2 shrink-0 bg-pink-500 hover:bg-pink-600 text-white font-bold"
         >
           <Plus className="w-4 h-4" />
           <span>Lodge New Grievance</span>
@@ -200,7 +200,7 @@ export const ComplaintsPage: React.FC = () => {
             <Card key={c._id} className="p-6 space-y-4 hover:border-red-500/40 transition-colors">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-red-600 dark:text-red-400">
+                  <span className="font-mono text-xs font-bold text-pink-600 dark:text-pink-300">
                     #{c.ticketId}
                   </span>
                   <Badge variant="neutral" size="sm">{c.category}</Badge>
@@ -287,7 +287,7 @@ export const ComplaintsPage: React.FC = () => {
 
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="ghost" onClick={() => setIsSubmitModalOpen(false)}>Cancel</Button>
-            <Button type="submit" isLoading={isSubmitting} className="bg-red-600 hover:bg-red-700 text-white">Lodge Grievance</Button>
+            <Button type="submit" isLoading={isSubmitting} className="bg-pink-500 hover:bg-pink-600 text-white">Lodge Grievance</Button>
           </div>
         </form>
       </Modal>
