@@ -110,6 +110,7 @@ export const App: React.FC = () => {
             <DashboardLayout>
               <Routes>
                 <Route path="dashboard" element={<FacultyDashboard />} />
+                <Route path="attendance" element={<FacultyDashboard />} />
                 <Route path="*" element={<Navigate to="dashboard" replace />} />
               </Routes>
             </DashboardLayout>

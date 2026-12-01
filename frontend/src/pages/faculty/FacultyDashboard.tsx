@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Card } from '../../components/common/Card';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -55,6 +55,7 @@ const subjectCatalog: Record<string, Array<{ code: string; name: string }>> = {
 export const FacultyDashboard: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useNotification();
+  const location = useLocation();
   const [data, setData] = useState<any>(null);
 
   // Batch attendance marking state (Department + Division A/B/C)
@@ -98,6 +99,13 @@ export const FacultyDashboard: React.FC = () => {
     };
     fetchDashboard();
   }, []);
+
+  useEffect(() => {
+    if (location.pathname.includes('/attendance')) {
+      const el = document.getElementById('mark-attendance-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [location.pathname]);
 
   // Fetch division-specific roster whenever Department or Division (A, B, C) changes
   useEffect(() => {
@@ -313,7 +321,7 @@ export const FacultyDashboard: React.FC = () => {
       </div>
 
       {/* Interactive Batch Attendance Section with Department + Division A/B/C */}
-      <Card className="p-6 sm:p-8 space-y-6">
+      <Card id="mark-attendance-section" className="p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-pink-200/50 dark:border-zinc-800 pb-4">
           <div>
             <h3 className="font-extrabold text-lg text-zinc-900 dark:text-white flex items-center gap-2">

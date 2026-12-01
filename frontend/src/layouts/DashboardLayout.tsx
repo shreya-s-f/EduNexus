@@ -58,7 +58,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     if (role === 'FACULTY' || role === 'HOD') {
       return [
         { label: 'Faculty Dashboard', href: '/faculty/dashboard', icon: LayoutDashboard },
-        { label: 'Mark Attendance', href: '/student/attendance', icon: Award },
+        { label: 'Mark Attendance', href: '/faculty/attendance', icon: Award },
         { label: 'Assignments', href: '/assignments', icon: FileText },
         { label: 'Class Timetable', href: '/timetable', icon: Clock },
         { label: 'Notices', href: '/notices', icon: FileText },
@@ -283,33 +283,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </header>
 
         {/* Injected Content */}
-        <main className="flex-1 p-4 sm:p-6 w-full min-w-0 flex flex-col justify-between gap-8">
-          <div className="w-full min-w-0">{children}</div>
-
-          {/* Bottom Page Action Bar (visible at bottom when scrolling) */}
-          <div className="pt-4 border-t border-pink-200/50 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              Basaveshwar Engineering College (Autonomous), Bagalkote • EduNexus Portal
-            </span>
-            <div className="flex items-center gap-2.5">
-              <Link
-                to="/emergency"
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-black border border-pink-400/40 text-pink-300 hover:text-white transition-all text-xs font-bold shadow-2xs"
-              >
-                <Siren className="w-4 h-4 animate-bounce" />
-                <span>Emergency SOS</span>
-                <span className="text-[10px] bg-pink-400 text-black px-1.5 py-0.5 rounded font-black">24/7</span>
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-pink-600 dark:text-pink-300 bg-white/80 dark:bg-zinc-950 border border-pink-200 dark:border-zinc-800 hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>Sign Out Session</span>
-              </button>
-            </div>
-          </div>
-        </main>
+        <main className="flex-1 p-4 sm:p-6 w-full min-w-0">{children}</main>
       </div>
     </div>
   );
