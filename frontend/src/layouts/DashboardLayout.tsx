@@ -122,11 +122,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
       {/* Sidebar - Transparent White Glass in Light, Pure Black Glass in Dark */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-r border-pink-200/60 dark:border-pink-400/20 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed lg:static top-0 left-0 z-50 h-screen lg:h-auto lg:min-h-screen w-64 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-r border-pink-200/60 dark:border-pink-400/20 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 shrink-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-5 space-y-6 overflow-y-auto">
+        <div className="p-5 space-y-6">
           {/* Logo with 3D shadow and Light Pink, White, Dark Black accents */}
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2.5 group">
@@ -283,7 +283,33 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </header>
 
         {/* Injected Content */}
-        <main className="flex-1 p-4 sm:p-6 w-full min-w-0">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 w-full min-w-0 flex flex-col justify-between gap-8">
+          <div className="w-full min-w-0">{children}</div>
+
+          {/* Bottom Page Action Bar (visible at bottom when scrolling) */}
+          <div className="pt-4 border-t border-pink-200/50 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Basaveshwar Engineering College (Autonomous), Bagalkote • EduNexus Portal
+            </span>
+            <div className="flex items-center gap-2.5">
+              <Link
+                to="/emergency"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-black border border-pink-400/40 text-pink-300 hover:text-white transition-all text-xs font-bold shadow-2xs"
+              >
+                <Siren className="w-4 h-4 animate-bounce" />
+                <span>Emergency SOS</span>
+                <span className="text-[10px] bg-pink-400 text-black px-1.5 py-0.5 rounded font-black">24/7</span>
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-pink-600 dark:text-pink-300 bg-white/80 dark:bg-zinc-950 border border-pink-200 dark:border-zinc-800 hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>Sign Out Session</span>
+              </button>
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );
