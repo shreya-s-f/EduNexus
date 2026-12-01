@@ -23,6 +23,7 @@ import {
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
 import { Card3D } from '../../components/3d/Card3D';
+import { Campus3DOrbit } from '../../components/3d/Campus3DOrbit';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import api from '../../services/api';
@@ -158,28 +159,31 @@ export const StudentDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="w-full space-y-6 lg:space-y-8">
-      {/* 3D Welcome Banner with Red & Light Blue Gradient */}
-      <div className="rounded-3xl bg-gradient-to-r from-red-600 via-rose-600 to-sky-600 p-6 sm:p-8 text-white shadow-3d-red flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden border border-white/20">
-        <div className="space-y-2 z-10 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="primary" className="bg-white/25 text-white border-transparent">
-              Semester {student.semester} • Section {student.section}
-            </Badge>
-            <span className="text-xs text-white/90 font-mono bg-black/20 px-2 py-0.5 rounded-md">
-              USN: {student.usn}
-            </span>
-            <span className="text-xs text-emerald-200 font-semibold bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-400/30">
-              Autonomous VTU Accredited
-            </span>
+    <div className="w-full space-y-6 lg:space-y-7">
+      {/* 3D Welcome Banner with Light Pink, White & Dark Black Glass Gradient */}
+      <div className="rounded-3xl bg-gradient-to-r from-pink-400 via-pink-500 to-zinc-950 p-6 sm:p-8 text-white shadow-3d-pink flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden border border-pink-200/40 backdrop-blur-xl">
+        <div className="flex items-center gap-5 z-10 max-w-3xl">
+          <Campus3DOrbit variant="campus" className="hidden sm:flex shrink-0" />
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="primary" className="bg-white/25 text-white border-white/30">
+                Semester {student.semester} • Section {student.section}
+              </Badge>
+              <span className="text-xs text-white/95 font-mono bg-black/40 px-2.5 py-0.5 rounded-md border border-white/15">
+                USN: {student.usn}
+              </span>
+              <span className="text-xs text-pink-100 font-semibold bg-black/35 px-2.5 py-0.5 rounded-md border border-pink-300/30">
+                Autonomous VTU Accredited
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Welcome Back, {student.name}!
+            </h1>
+            <p className="text-xs sm:text-sm text-pink-50/95 text-justify-clean leading-relaxed">
+              Department of {student.department}, Basaveshwar Engineering College (Autonomous), Bagalkote.
+              Your Continuous Internal Evaluation (CIE-II) is scheduled to commence on March 16, 2026.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Welcome Back, {student.name}!
-          </h1>
-          <p className="text-xs sm:text-sm text-red-100 text-justify-clean leading-relaxed">
-            Department of {student.department}, Basaveshwar Engineering College (Autonomous), Bagalkote.
-            Your Continuous Internal Evaluation (CIE-II) is scheduled to commence on March 16, 2026.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 z-10 shrink-0">
@@ -187,7 +191,7 @@ export const StudentDashboard: React.FC = () => {
             size="sm"
             variant="outline"
             onClick={() => setShowGradeCardModal(true)}
-            className="border-white/50 text-white hover:bg-white/10 font-bold text-xs"
+            className="border-white/50 bg-white/15 text-white hover:bg-white/25 font-bold text-xs backdrop-blur-md"
           >
             <Award className="w-3.5 h-3.5 mr-1" />
             Official Grade Card
@@ -196,7 +200,7 @@ export const StudentDashboard: React.FC = () => {
             size="sm"
             variant="outline"
             onClick={() => setShowBonafideModal(true)}
-            className="border-white/50 text-white hover:bg-white/10 font-bold text-xs"
+            className="border-white/50 bg-white/15 text-white hover:bg-white/25 font-bold text-xs backdrop-blur-md"
           >
             <FileText className="w-3.5 h-3.5 mr-1" />
             Bonafide Certificate
@@ -204,10 +208,10 @@ export const StudentDashboard: React.FC = () => {
           <Link to="/ai-assistant">
             <Button
               size="sm"
-              variant="lightblue"
+              variant="pink"
               className="shadow-md font-bold text-xs"
             >
-              <Sparkles className="w-3.5 h-3.5 mr-1 text-white animate-pulse" />
+              <Sparkles className="w-3.5 h-3.5 mr-1 animate-pulse" />
               Campus AI
             </Button>
           </Link>
@@ -215,14 +219,14 @@ export const StudentDashboard: React.FC = () => {
       </div>
 
       {/* Attendance Shortage Smart Warning if applicable */}
-      <div className="p-4 rounded-2xl bg-amber-50 dark:bg-black border border-amber-300 dark:border-amber-700/60 text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
+      <div className="p-4 rounded-2xl glass-pink text-zinc-900 dark:text-pink-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
         <div className="flex items-center gap-2.5">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 animate-bounce" />
+          <AlertTriangle className="w-5 h-5 text-pink-500 dark:text-pink-300 shrink-0 animate-bounce" />
           <span className="text-justify-clean">
             <strong>Smart Attendance Warning:</strong> Your Cryptography & Network Security (21IS64) attendance is currently <strong>68.4%</strong> (26/38 classes held), below the mandatory autonomous 75% threshold. You need <strong>6 consecutive classes</strong> to regain examination eligibility.
           </span>
         </div>
-        <Link to="/student/attendance" className="font-bold text-red-600 dark:text-sky-400 hover:underline shrink-0">
+        <Link to="/student/attendance" className="font-bold text-pink-600 dark:text-pink-300 hover:underline shrink-0">
           Open Attendance Predictor →
         </Link>
       </div>
@@ -250,7 +254,7 @@ export const StudentDashboard: React.FC = () => {
         {/* CGPA - Crimson Red */}
         <Card3D glowColor="red" intensity={12}>
           <div className="p-4 sm:p-5 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
@@ -259,7 +263,7 @@ export const StudentDashboard: React.FC = () => {
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-semibold mt-0.5">Cumulative CGPA</p>
             </div>
-            <span className="inline-block mt-2 text-[10px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 rounded-full px-2 py-0.5">
+            <span className="inline-block mt-2 text-[10px] font-bold text-pink-600 dark:text-pink-300 bg-red-50 dark:bg-red-950/40 rounded-full px-2 py-0.5">
               Distinction Rank
             </span>
           </div>
@@ -268,7 +272,7 @@ export const StudentDashboard: React.FC = () => {
         {/* Assignments - Light Blue */}
         <Card3D glowColor="blue" intensity={12}>
           <div className="p-4 sm:p-5 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/70 dark:bg-pink-950/30 text-pink-500 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -277,7 +281,7 @@ export const StudentDashboard: React.FC = () => {
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-semibold mt-0.5">Course Assignments</p>
             </div>
-            <Link to="/assignments" className="inline-block mt-2 text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/40 rounded-full px-2 py-0.5 hover:underline">
+            <Link to="/assignments" className="inline-block mt-2 text-[10px] font-bold text-pink-500 dark:text-pink-300 bg-sky-50 dark:bg-sky-950/40 rounded-full px-2 py-0.5 hover:underline">
               1 Pending Review →
             </Link>
           </div>
@@ -304,7 +308,7 @@ export const StudentDashboard: React.FC = () => {
         {/* Projects Built - Light Blue */}
         <Card3D glowColor="blue" intensity={12}>
           <div className="p-4 sm:p-5 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/70 dark:bg-pink-950/30 text-pink-500 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
@@ -313,7 +317,7 @@ export const StudentDashboard: React.FC = () => {
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-semibold mt-0.5">Live Projects</p>
             </div>
-            <Link to="/student/profile" className="inline-block mt-2 text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/40 rounded-full px-2 py-0.5 hover:underline">
+            <Link to="/student/profile" className="inline-block mt-2 text-[10px] font-bold text-pink-500 dark:text-pink-300 bg-sky-50 dark:bg-sky-950/40 rounded-full px-2 py-0.5 hover:underline">
               View Portfolio →
             </Link>
           </div>
@@ -322,7 +326,7 @@ export const StudentDashboard: React.FC = () => {
         {/* Hackathons - Crimson Red */}
         <Card3D glowColor="red" intensity={12}>
           <div className="p-4 sm:p-5 text-center bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-zinc-800 h-full flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-pink-50/80 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30 flex items-center justify-center mx-auto mb-2 font-bold shadow-2xs">
               <Sparkles className="w-5 h-5 text-red-500" />
             </div>
             <div>
@@ -331,7 +335,7 @@ export const StudentDashboard: React.FC = () => {
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-semibold mt-0.5">Hackathons Won</p>
             </div>
-            <span className="inline-block mt-2 text-[10px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 rounded-full px-2 py-0.5">
+            <span className="inline-block mt-2 text-[10px] font-bold text-pink-600 dark:text-pink-300 bg-red-50 dark:bg-red-950/40 rounded-full px-2 py-0.5">
               SIH Winner 🏆
             </span>
           </div>
@@ -366,20 +370,20 @@ export const StudentDashboard: React.FC = () => {
                       <Tooltip
                         contentStyle={{
                           backgroundColor: '#000000',
-                          borderColor: '#ef4444',
+                          borderColor: '#f472b6',
                           color: '#fff',
                           borderRadius: '0.75rem',
-                          boxShadow: '0 0 20px rgba(239, 68, 68, 0.3)',
+                          boxShadow: '0 0 20px rgba(244, 114, 182, 0.35)',
                           fontSize: '12px',
                         }}
                       />
                       <Line
                         type="monotone"
                         dataKey="sgpa"
-                        stroke="#ef4444"
+                        stroke="#f472b6"
                         strokeWidth={3}
-                        dot={{ fill: '#38bdf8', r: 5 }}
-                        activeDot={{ r: 8, fill: '#ef4444' }}
+                        dot={{ fill: '#ffffff', stroke: '#f472b6', strokeWidth: 2, r: 5 }}
+                        activeDot={{ r: 8, fill: '#ec4899' }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -387,7 +391,7 @@ export const StudentDashboard: React.FC = () => {
 
                 <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-zinc-900">
                   <span>Semester 5 Result: <strong>8.85 SGPA</strong></span>
-                  <Link to="/exams" className="text-red-600 dark:text-sky-400 hover:underline font-bold">
+                  <Link to="/exams" className="text-pink-600 dark:text-pink-300 hover:underline font-bold">
                     View Complete Marks Sheet →
                   </Link>
                 </div>
@@ -404,7 +408,7 @@ export const StudentDashboard: React.FC = () => {
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-zinc-400">Threshold: 75% for exam hall ticket</p>
                   </div>
-                  <Link to="/student/attendance" className="text-xs text-red-600 dark:text-sky-400 hover:underline font-bold">
+                  <Link to="/student/attendance" className="text-xs text-pink-600 dark:text-pink-300 hover:underline font-bold">
                     Predictor →
                   </Link>
                 </div>
@@ -418,10 +422,10 @@ export const StudentDashboard: React.FC = () => {
                       <Tooltip
                         contentStyle={{
                           backgroundColor: '#000000',
-                          borderColor: '#38bdf8',
+                          borderColor: '#f9a8d4',
                           color: '#fff',
                           borderRadius: '0.75rem',
-                          boxShadow: '0 0 20px rgba(56, 189, 248, 0.3)',
+                          boxShadow: '0 0 20px rgba(244, 114, 182, 0.3)',
                           fontSize: '12px',
                         }}
                       />
@@ -429,7 +433,7 @@ export const StudentDashboard: React.FC = () => {
                         {attendanceBreakdown.map((entry, index) => (
                           <Cell
                             key={`cell-${index}`}
-                            fill={entry.percentage < 75 ? '#ef4444' : '#38bdf8'}
+                            fill={entry.percentage < 75 ? '#18181b' : '#f472b6'}
                           />
                         ))}
                       </Bar>
@@ -442,7 +446,7 @@ export const StudentDashboard: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-red-500 inline-block"></span>
                     21IS64 requires 6 classes
                   </span>
-                  <Link to="/student/attendance" className="text-red-600 dark:text-sky-400 hover:underline font-bold">
+                  <Link to="/student/attendance" className="text-pink-600 dark:text-pink-300 hover:underline font-bold">
                     Apply Medical Leave →
                   </Link>
                 </div>
@@ -484,7 +488,7 @@ export const StudentDashboard: React.FC = () => {
                 >
                   <div className="space-y-0.5 pr-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-xs font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 px-1.5 py-0.5 rounded">
+                      <span className="font-mono text-xs font-bold text-pink-600 dark:text-pink-300 bg-pink-50/80 dark:bg-pink-950/40 px-1.5 py-0.5 rounded">
                         {c.code}
                       </span>
                       <span className="text-[11px] text-slate-400 font-medium">{c.credits} Credits</span>
@@ -516,7 +520,7 @@ export const StudentDashboard: React.FC = () => {
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-400">Monday • Lecture Hall Complex</p>
                 </div>
-                <Link to="/timetable" className="text-xs text-red-600 dark:text-sky-400 hover:underline font-bold">
+                <Link to="/timetable" className="text-xs text-pink-600 dark:text-pink-300 hover:underline font-bold">
                   Full Week →
                 </Link>
               </div>
@@ -540,7 +544,7 @@ export const StudentDashboard: React.FC = () => {
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-semibold text-slate-500 dark:text-zinc-400 text-[11px]">{slot.time}</span>
                         {isLive ? (
-                          <span className="flex items-center gap-1 font-bold text-[10px] text-sky-600 dark:text-sky-400 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded-full animate-pulse">
+                          <span className="flex items-center gap-1 font-bold text-[10px] text-pink-500 dark:text-pink-300 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded-full animate-pulse">
                             ● In Progress
                           </span>
                         ) : isDone ? (
@@ -655,7 +659,7 @@ export const StudentDashboard: React.FC = () => {
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 font-bold block">UNIVERSITY SEAT NO (USN)</span>
-                <span className="font-mono font-black text-red-600 dark:text-red-400 text-sm">{student.usn}</span>
+                <span className="font-mono font-black text-pink-600 dark:text-pink-300 text-sm">{student.usn}</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 font-bold block">PROGRAMME & BRANCH</span>
@@ -694,7 +698,7 @@ export const StudentDashboard: React.FC = () => {
                     { code: '21ISCV58', title: 'Environmental Studies & Cyber Ethics', credits: 1, cie: 46, see: 45, total: 91, gp: 10, grade: 'S' },
                   ].map((row) => (
                     <tr key={row.code} className="hover:bg-slate-50/50 dark:hover:bg-zinc-900/50">
-                      <td className="p-2.5 font-mono font-bold text-red-600 dark:text-red-400">{row.code}</td>
+                      <td className="p-2.5 font-mono font-bold text-pink-600 dark:text-pink-300">{row.code}</td>
                       <td className="p-2.5 font-medium">{row.title}</td>
                       <td className="p-2.5 text-center">{row.credits}</td>
                       <td className="p-2.5 text-center font-mono">{row.cie}</td>
@@ -720,7 +724,7 @@ export const StudentDashboard: React.FC = () => {
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 font-bold block">SEMESTER SGPA</span>
-                <span className="text-base font-black text-sky-600 dark:text-sky-400">8.85 / 10.0</span>
+                <span className="text-base font-black text-pink-500 dark:text-pink-300">8.85 / 10.0</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 font-bold block">CUMULATIVE CGPA</span>
@@ -728,7 +732,7 @@ export const StudentDashboard: React.FC = () => {
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 font-bold block">CLASSIFICATION</span>
-                <span className="text-xs font-black text-red-600 dark:text-red-400">FIRST CLASS DIST.</span>
+                <span className="text-xs font-black text-pink-600 dark:text-pink-300">FIRST CLASS DIST.</span>
               </div>
             </div>
 
