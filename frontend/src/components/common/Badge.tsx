@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn';
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'blue' | 'green';
+  variant?: 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'blue' | 'green' | 'pink';
   size?: 'sm' | 'md';
   className?: string;
 }
@@ -15,28 +15,30 @@ export const Badge: React.FC<BadgeProps> = ({
   className,
 }) => {
   const variants = {
-    // Red badge
+    // Light Pink Primary Badge
     primary:
-      'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/70',
-    // Light Green badge
+      'bg-pink-50/90 text-pink-700 border-pink-200 dark:bg-pink-950/50 dark:text-pink-300 dark:border-pink-400/35',
+    pink:
+      'bg-pink-100/90 text-pink-800 border-pink-300 dark:bg-pink-900/40 dark:text-pink-200 dark:border-pink-400/40',
+    // Success
     success:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70',
+      'bg-emerald-50/90 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70',
     green:
-      'bg-green-50 text-green-700 border-green-200 dark:bg-green-950/50 dark:text-green-300 dark:border-green-800/70',
-    // Light Blue badge
+      'bg-emerald-50/90 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70',
+    // Info -> Light Pink / White Glass
     info:
-      'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/70',
+      'bg-pink-50/80 text-pink-700 border-pink-200 dark:bg-black/70 dark:text-pink-300 dark:border-pink-400/30',
     blue:
-      'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/70',
+      'bg-pink-50/80 text-pink-700 border-pink-200 dark:bg-black/70 dark:text-pink-300 dark:border-pink-400/30',
     // Warning
     warning:
-      'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70',
-    // Danger / Red
+      'bg-amber-50/90 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70',
+    // Danger
     danger:
-      'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/40 dark:text-red-200 dark:border-red-700',
-    // Neutral (White & pure black)
+      'bg-rose-100/90 text-rose-800 border-rose-300 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-700/60',
+    // Neutral (White & Pure Black)
     neutral:
-      'bg-slate-100 text-slate-700 border-slate-200 dark:bg-black dark:text-slate-300 dark:border-zinc-800',
+      'bg-white/80 text-zinc-700 border-pink-200/60 dark:bg-black/80 dark:text-zinc-300 dark:border-zinc-800',
   };
 
   const sizes = {
@@ -47,7 +49,7 @@ export const Badge: React.FC<BadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 border transition-colors shadow-2xs',
+        'inline-flex items-center gap-1 border transition-colors shadow-2xs backdrop-blur-sm',
         variants[variant],
         sizes[size],
         className

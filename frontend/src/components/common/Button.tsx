@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'lightblue' | 'lightgreen';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'lightblue' | 'lightgreen' | 'pink';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -20,27 +20,28 @@ export const Button: React.FC<ButtonProps> = ({
     'inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:translate-y-0.5';
 
   const variants = {
-    // Primary: Vibrant University Red with 3D elevation
+    // Primary: Light Pink & Rose Luxury 3D Button
     primary:
-      'bg-gradient-to-r from-red-600 via-rose-600 to-red-500 hover:from-red-700 hover:to-rose-700 text-white shadow-3d-red hover:shadow-glow-red focus:ring-red-500 border border-red-500/30',
-    // Secondary: Crisp White in Light, Pure Black in Dark
+      'bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white shadow-3d-pink hover:shadow-glow-pink focus:ring-pink-400 border border-pink-300/40',
+    pink:
+      'bg-gradient-to-r from-pink-300 via-pink-400 to-rose-400 hover:from-pink-400 hover:to-pink-500 text-black font-bold shadow-3d-pink hover:shadow-glow-pink focus:ring-pink-300 border border-white/40',
+    // Secondary: Crisp White Glass in Light, Pure Black Glass in Dark
     secondary:
-      'bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-sm dark:bg-black dark:hover:bg-zinc-950 dark:text-white dark:border-zinc-800 hover:border-c-blue-400 dark:hover:border-c-blue-400 focus:ring-sky-400',
-    // Light Blue: Sky / Cyan 3D button
+      'bg-white/80 hover:bg-pink-50/80 text-zinc-900 border border-pink-200/80 shadow-sm backdrop-blur-md dark:bg-black/80 dark:hover:bg-zinc-950 dark:text-white dark:border-pink-400/25 hover:border-pink-400 focus:ring-pink-300',
+    // Remapped secondary accent variants to cohesive Light Pink / Dark Black
     lightblue:
-      'bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-3d-blue hover:shadow-glow-blue focus:ring-sky-400 border border-sky-400/30',
-    // Light Green: Mint / Emerald 3D button
+      'bg-gradient-to-r from-pink-300 via-pink-400 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-3d-pink hover:shadow-glow-pink focus:ring-pink-300 border border-pink-200/40',
     lightgreen:
-      'bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white shadow-3d-green hover:shadow-glow-green focus:ring-emerald-400 border border-emerald-400/30',
-    // Outline: Minimal border with hover tint
+      'bg-gradient-to-r from-zinc-900 to-black hover:from-black hover:to-zinc-900 text-pink-300 shadow-card border border-pink-400/40 focus:ring-pink-400',
+    // Outline: Minimal transparent border with light pink hover
     outline:
-      'border-2 border-slate-300 hover:border-red-500 hover:bg-red-50/50 text-slate-800 dark:border-zinc-700 dark:hover:border-sky-400 dark:hover:bg-zinc-900 dark:text-white focus:ring-red-500',
+      'border border-pink-300/80 hover:border-pink-500 hover:bg-pink-50/60 text-zinc-900 bg-white/50 backdrop-blur-md dark:border-zinc-700 dark:hover:border-pink-400 dark:hover:bg-pink-500/10 dark:text-white dark:bg-black/40 focus:ring-pink-400',
     // Ghost
     ghost:
-      'hover:bg-slate-100 text-slate-700 dark:hover:bg-zinc-900 dark:text-slate-200 focus:ring-slate-400',
+      'hover:bg-pink-50/70 text-zinc-700 dark:hover:bg-zinc-900/80 dark:text-zinc-200 focus:ring-pink-300',
     // Danger
     danger:
-      'bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-500/20 focus:ring-red-500',
+      'bg-zinc-950 hover:bg-black text-pink-300 border border-pink-400/50 shadow-md shadow-pink-500/15 focus:ring-pink-400',
   };
 
   const sizes = {
