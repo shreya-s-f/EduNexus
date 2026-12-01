@@ -9,7 +9,7 @@ export const PublicLayout: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-transparent text-zinc-900 dark:text-white transition-colors relative">
       <Navbar onOpenSearch={() => setIsSearchOpen(true)} />
 
       <main className="flex-1 w-full overflow-x-hidden">
@@ -25,13 +25,13 @@ export const PublicLayout: React.FC = () => {
       <div className="fixed bottom-6 right-6 z-40">
         <Link
           to="/ai-assistant"
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-sky-500 hover:from-red-700 hover:to-sky-600 text-white font-bold text-xs shadow-3d-red hover:shadow-glow-red transition-all transform hover:scale-105 active:scale-95 border border-white/20"
+          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-pink-400 via-pink-500 to-black hover:from-pink-500 hover:to-zinc-900 text-white font-bold text-xs shadow-3d-pink hover:shadow-glow-pink transition-all transform hover:scale-105 active:scale-95 border border-pink-200/40 backdrop-blur-md"
         >
           <div className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center">
             <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />
           </div>
           <span>Ask EduNexus AI</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-pink-200 animate-ping" />
         </Link>
       </div>
     </div>
