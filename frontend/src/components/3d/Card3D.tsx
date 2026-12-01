@@ -4,16 +4,16 @@ import { cn } from '../../utils/cn';
 interface Card3DProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
-  intensity?: number; // Tilt intensity (default: 15)
-  glowColor?: 'red' | 'blue' | 'green' | 'multi' | 'none';
+  intensity?: number; // Tilt intensity (default: 12)
+  glowColor?: 'pink' | 'red' | 'blue' | 'green' | 'multi' | 'none';
   enableShine?: boolean;
 }
 
 export const Card3D: React.FC<Card3DProps> = ({
   children,
   className,
-  intensity = 14,
-  glowColor = 'none',
+  intensity = 12,
+  glowColor = 'pink',
   enableShine = true,
   ...props
 }) => {
@@ -51,11 +51,12 @@ export const Card3D: React.FC<Card3DProps> = ({
   };
 
   const glowStyles = {
-    red: 'hover:shadow-3d-red hover:border-c-red-400 dark:hover:border-c-red-500',
-    blue: 'hover:shadow-3d-blue hover:border-c-blue-400 dark:hover:border-c-blue-500',
-    green: 'hover:shadow-3d-green hover:border-c-green-400 dark:hover:border-c-green-500',
-    multi: 'hover:shadow-float hover:border-c-blue-400 dark:hover:border-c-red-500',
-    none: 'hover:shadow-card hover:border-slate-300 dark:hover:border-zinc-700',
+    pink: 'hover:shadow-3d-pink hover:border-pink-300 dark:hover:border-pink-400/70',
+    red: 'hover:shadow-3d-pink hover:border-pink-400 dark:hover:border-pink-400/70',
+    blue: 'hover:shadow-3d-pink hover:border-pink-300 dark:hover:border-pink-300/70',
+    green: 'hover:shadow-3d-green hover:border-emerald-300 dark:hover:border-emerald-500/60',
+    multi: 'hover:shadow-float hover:border-pink-400 dark:hover:border-pink-400',
+    none: 'hover:shadow-card hover:border-pink-200 dark:hover:border-zinc-700',
   };
 
   return (
@@ -70,24 +71,24 @@ export const Card3D: React.FC<Card3DProps> = ({
         onMouseLeave={handleMouseLeave}
         style={{
           transform: isHovered
-            ? `rotateX(${rotation.x.toFixed(2)}deg) rotateY(${rotation.y.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`
+            ? `rotateX(${rotation.x.toFixed(2)}deg) rotateY(${rotation.y.toFixed(2)}deg) scale3d(1.018, 1.018, 1.018)`
             : 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
           transition: isHovered ? 'transform 0.08s ease-out' : 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
         }}
         className={cn(
           'relative rounded-2xl border transition-all duration-300 preserve-3d',
-          'bg-white dark:bg-dark-card border-slate-200/90 dark:border-dark-border',
+          'bg-white/75 dark:bg-black/70 backdrop-blur-xl border-pink-200/60 dark:border-zinc-800/90',
           glowStyles[glowColor],
           className
         )}
         {...props}
       >
-        {/* Specular 3D Light Sheen Overlay */}
+        {/* Specular Light-Pink 3D Light Sheen Overlay */}
         {enableShine && isHovered && (
           <div
-            className="pointer-events-none absolute inset-0 rounded-2xl z-30 transition-opacity duration-300 opacity-60 dark:opacity-35"
+            className="pointer-events-none absolute inset-0 rounded-2xl z-30 transition-opacity duration-300 opacity-70 dark:opacity-35"
             style={{
-              background: `radial-gradient(circle at ${shinePos.x}% ${shinePos.y}%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 65%)`,
+              background: `radial-gradient(circle at ${shinePos.x}% ${shinePos.y}%, rgba(249, 168, 212, 0.38) 0%, rgba(255, 255, 255, 0) 65%)`,
             }}
           />
         )}
